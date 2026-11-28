@@ -23,7 +23,7 @@ python src/ros_sessions.py info /path/to/new-session/bag
 python src/ros_sessions.py export /path/to/new-session/bag /imu linear_acceleration.x /path/to/new.csv
 ```
 
-Katalog nadrzędny musi istnieć. Ctrl+C kończy sesję; pliki nie są nadpisywane. Limit rozmiaru jest miękki. Brak odtwarzania do DDS. Rejestrator jest obecnie CLI.
+Katalog nadrzędny musi istnieć. Ctrl+C kończy sesję; pliki nie są nadpisywane. Limit rozmiaru jest miękki. Brak odtwarzania do DDS. Zakładka Sessions pozwala również rozpocząć i zatrzymać rejestrację, otworzyć bag, załadować wybrane pole, porównać dwa eksporty CSV i odtworzyć kursor czasu offline. Podgląd obejmuje do 10 000 próbek; porównanie wyrównuje początki serii, nie synchronizuje zegarów.
 
 ## Szybki start
 

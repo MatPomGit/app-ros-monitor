@@ -11,3 +11,7 @@ GUI korzysta z tych samych funkcji grafu i health oraz publicznego subscribe. Po
 ## Sesja rosbag2
 
 Nowy katalog sesji zawiera session.json (schema_version=1, lista topiców, domena, dystrybucja, czas UTC rozpoczęcia i zakończenia, limit czasu/rozmiaru, kod i powód zakończenia, status) oraz bag/ w formacie SQLite3 rosbag2. Complete oznacza oczekiwane zatrzymanie bez wymuszenia, kod 0 i obecność metadata.yaml, nie brak strat wiadomości. Info odczytuje listę topiców, typów i serializacji. Export strumieniowo skanuje maksymalnie wskazaną liczbę wiadomości ze wszystkich topiców, zapisuje wybrany skalarny field i bag_timestamp_ns (czas zapisany przez rosbag2, niekoniecznie źródłowy). Brak publikacji DDS. CSV nie nadpisuje pliku.
+
+## Podgląd offline
+
+Session Manager otwiera finalizowany bag SQLite3 i wybiera topic oraz pole; eksport pomocniczy skanuje do 100 000 wiadomości, wykres obejmuje pierwszych do 10 000 poprawnych wartości. Obsługuje również istniejące CSV formatu bag. Wymaga jednorodnego typu, topicu i pola w serii, skończonych wartości oraz niemalejących timestampów. Porównanie wymaga zgodności typu i pola, nie potwierdza zgodności jednostek lub kalibracji. Czas każdej serii jest względny względem pierwszej próbki. Statystyki opisują tylko wczytany zakres (odchylenie populacyjne). Replay to przesuwanie kursora po wykresie, bez publikacji.

@@ -16,6 +16,7 @@ import pyqtgraph as pg
 from lib_ros import RosClient
 from ros_monitor import demo_backend, graph, health
 from telemetry import Telemetry
+from session_gui import SessionManager
 
 
 class Explorer(QMainWindow):
@@ -95,7 +96,11 @@ class Explorer(QMainWindow):
         layout = QVBoxLayout(root)
         layout.addLayout(bar)
         layout.addWidget(splitter)
-        self.setCentralWidget(root)
+        self.sessions = SessionManager()
+        self.main_tabs = QTabWidget()
+        self.main_tabs.addTab(root, "Explorer")
+        self.main_tabs.addTab(self.sessions, "Sessions")
+        self.setCentralWidget(self.main_tabs)
         self.timer = QTimer(self)
         self.timer.setInterval(100)
         self.timer.timeout.connect(self.poll)
@@ -251,6 +256,9 @@ class Explorer(QMainWindow):
         self.stop.setEnabled(False)
 
     def closeEvent(self, event):
+        if not self.sessions.shutdown():
+            event.ignore()
+            return
         self.disconnect()
         super().closeEvent(event)
 

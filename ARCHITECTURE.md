@@ -17,3 +17,5 @@ Kod diagnostyki i CLI znajduje się w src/ros_monitor.py. Backend wybrany jawnie
 [Komponenty](docs/architecture/components.md) | [Przepływ danych](docs/architecture/data-flow.md) | [Model zagrożeń](docs/security/threat-model.md) | [Plan](docs/roadmap.md)
 
 Rejestracja sesji (`src/ros_sessions.py`) używa natywnego rosbag2 jako odrębnego procesu z własną grupą procesów, nie duplikuje transportu w lib-ros. Odczyt offline używa SequentialReader i deserializacji wybranego typu, bez węzła i publikacji. Schemat zdarzeń szablonu nie opisuje formatu bag.
+
+Zakładka Sessions (`src/session_gui.py`) uruchamia CLI sesji przez QProcess. Nie zamyka okna przed zakończeniem operacji; odczyt/eksport odbywa się w procesie bez węzła ROS. `src/session_analysis.py` waliduje i ogranicza CSV do 10 000 próbek, przechowuje tylko dwie serie; kursor odtwarzania działa lokalnie. Eksport pomocniczy jest tymczasowy i usuwany po wczytaniu.

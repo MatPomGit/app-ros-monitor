@@ -33,3 +33,5 @@ GUI: po instalacji requirements-gui.txt uruchom `QT_QPA_PLATFORM=offscreen pytho
 Telemetria: `python -m unittest discover -s tests -p test_telemetry.py -v`. Testy obejmują wartości nieliczbowe, częstotliwość, limit bufora, CSV i odmowę nadpisania. Test offscreen weryfikuje wykres i czyszczenie stanu. Brak pomiaru wydajności natywnego DDS.
 
 Sesje: `python -m unittest discover -s tests -p test_sessions.py -v` sprawdza granice listy topiców, zakończenie, manifest i brak nadpisania. Osobny job natywny uruchamia `tests/native_sessions.py` w przypiętym kontenerze Jazzy bez sieci zewnętrznej: syntetyczny Float64, rejestracja, odczyt i eksport. Wyniki należy weryfikować dla bieżącego SHA; brak testu fizycznego sprzętu.
+
+Testy analizy offline sprawdzają precyzję timestampów, limit próbek, statystyki i niepoprawne CSV. Test offscreen sprawdza porównanie, kursor i pauzę. Natywne sesje z poprzedniego SHA a334de29faf0d65daf05a61439af95ccf6f4adca uzyskały [PASS](https://github.com/MatPomGit/app-ros-monitor/actions/runs/46156080302/job/141012918506); nowy SHA wymaga własnego wyniku. Nie oznacza to walidacji GUI z fizycznym robotem.
