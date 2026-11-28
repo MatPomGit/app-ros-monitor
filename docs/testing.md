@@ -31,3 +31,5 @@ Po instalacji requirements-ros.txt uruchom `python -m unittest discover -s tests
 GUI: po instalacji requirements-gui.txt uruchom `QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests/gui -v`. Test obejmuje połączenie mock, subskrypcję, podgląd i rozłączenie. Nie jest to dowód pracy z rzeczywistym DDS ani test manualny GUI.
 
 Telemetria: `python -m unittest discover -s tests -p test_telemetry.py -v`. Testy obejmują wartości nieliczbowe, częstotliwość, limit bufora, CSV i odmowę nadpisania. Test offscreen weryfikuje wykres i czyszczenie stanu. Brak pomiaru wydajności natywnego DDS.
+
+Sesje: `python -m unittest discover -s tests -p test_sessions.py -v` sprawdza granice listy topiców, zakończenie, manifest i brak nadpisania. Osobny job natywny uruchamia `tests/native_sessions.py` w przypiętym kontenerze Jazzy bez sieci zewnętrznej: syntetyczny Float64, rejestracja, odczyt i eksport. Wyniki należy weryfikować dla bieżącego SHA; brak testu fizycznego sprzętu.

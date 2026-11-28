@@ -7,3 +7,7 @@ GUI korzysta z tych samych funkcji grafu i health oraz publicznego subscribe. Po
 ## Telemetria liczbowa
 
 Ścieżka pola to nazwy publicznych atrybutów oddzielone kropkami, bez indeksowania tablic. Akceptowane są skończone wartości liczbowe, nie bool. Bufor obejmuje ostatnich maksymalnie 2000 poprawnych próbek jednego pola; liczniki invalid i evicted informują o odrzuceniach. Częstotliwość to (n-1)/rozpiętość czasowa callbacków w ostatnich 5 s, przy maksymalnie 2000 timestampach, nie częstotliwość publikacji ani straty DDS. CSV zawiera backend, topic, message_type, field, received_monotonic_ns, received_wall_utc_ns, value. Czas odbioru jest lokalny; jednostki pozostają źródłowe. Eksport jest migawką, nie pełnym rejestrem badawczym.
+
+## Sesja rosbag2
+
+Nowy katalog sesji zawiera session.json (schema_version=1, lista topiców, domena, dystrybucja, czas UTC rozpoczęcia i zakończenia, limit czasu/rozmiaru, kod i powód zakończenia, status) oraz bag/ w formacie SQLite3 rosbag2. Complete oznacza oczekiwane zatrzymanie bez wymuszenia, kod 0 i obecność metadata.yaml, nie brak strat wiadomości. Info odczytuje listę topiców, typów i serializacji. Export strumieniowo skanuje maksymalnie wskazaną liczbę wiadomości ze wszystkich topiców, zapisuje wybrany skalarny field i bag_timestamp_ns (czas zapisany przez rosbag2, niekoniecznie źródłowy). Brak publikacji DDS. CSV nie nadpisuje pliku.

@@ -31,3 +31,11 @@ obj/
 node_modules/
 
 # Carefully review additional platform-specific ignores; never ignore required lockfiles.
+
+# Local ROS 2 recordings; never commit captured telemetry.
+recordings/
+sessions/
+*.db3
+*.db3-wal
+*.db3-shm
+*.mcap

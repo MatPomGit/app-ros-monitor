@@ -46,3 +46,22 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: python -m unittest discover -s tests/gui -v
+      - run: python -m unittest discover -s tests -p test_sessions.py -v
+  native-sessions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Native synthetic ROS 2 Jazzy session
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          base='ros@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6'
+          docker pull "$base"
+          printf 'FROM %s\nRUN apt-get update && apt-get install -y --no-install-recommends ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-default-plugins && rm -rf /var/lib/apt/lists/*\n' "$base" | docker build -t monitor-ros2-ci -
+          docker run --rm --network none -v "$PWD:/workspace:ro" -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST monitor-ros2-ci bash -c 'source /opt/ros/jazzy/setup.bash && python3 /workspace/tests/native_sessions.py'

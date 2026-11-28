@@ -5,3 +5,5 @@ Ocena wstępna, bez audytu runtime. Dane ROS mogą zawierać informacje wrażliw
 GUI nie interpretuje komunikatów jako HTML, używa QPlainTextEdit i nie utrwala historii. Qt Widgets dodaje zależność do audytu; testy offscreen nie dowodzą izolacji natywnej domeny ROS 2.
 
 Bufor liczbowy jest ograniczony do 2000 próbek; CSV zapisywany wyłącznie na żądanie, bez nadpisywania pliku. Eksport nie szyfruje danych, a ścieżka pozostaje decyzją operatora. Ryzyko dużych komunikatów i nieautoryzowanego dostępu do plików nadal wymaga oceny.
+
+Rejestrator używa listy argumentów bez shell, wyłącznie jawnych absolutnych topiców, nowego katalogu i kontrolowanego zakończenia procesu. Limit czasu i miękki limit rozmiaru ograniczają obciążenie, ale nie są twardą kwotą dyskową. Pełne komunikaty i metadane mogą być wrażliwe; lokalny operator odpowiada za uprawnienia, retencję i kontrolę przestrzeni dyskowej. Offline export nie tworzy publishera; nie implementujemy bag play.

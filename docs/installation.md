@@ -14,3 +14,5 @@ Tryb native wymaga aktywnego ROS 2 i interpretera zgodnego z jego ABI. Nie uruch
 GUI: `python -m pip install -r requirements-gui.txt`, następnie `python src/ros_monitor_gui.py`. Wersja Qt Widgets jest przypięta; zależności przechodnie nie są zamrożone hashami. Linux jest platformą referencyjną; Windows niezweryfikowany.
 
 Na Ubuntu GUI może wymagać systemowych bibliotek libegl1, libgl1, libxkbcommon0 i libdbus-1-3. CI instaluje je na izolowanym runnerze. PyQtGraph i NumPy są przypięte w requirements-gui.txt.
+
+Sesje natywne wymagają ROS 2 Jazzy, rosbag2 CLI, rosbag2_py, wtyczki SQLite3 oraz zainstalowanych typów komunikatów dla eksportu. Na referencyjnym Ubuntu 24.04 pakiety ROS to ros-jazzy-rosbag2 i ros-jazzy-rosbag2-storage-default-plugins. Nie instalujemy ich automatycznie na urządzeniu.

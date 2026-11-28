@@ -1,5 +1,7 @@
 # Historia zmian
 
+- 2026-11-28: CLI sesji ROS 2 rosbag2, limity, manifest, odczyt offline i eksport CSV, test syntetyczny Jazzy.
+
 - 2026-11-28: wykres liczbowy ROS 2, ograniczony bufor, estymacja częstotliwości callbacków, jawny eksport CSV oraz korekta bibliotek Qt w CI.
 
 - 2026-11-28: graficzny ROS 2 Explorer, podgląd subskrypcji, testy offscreen i naprawa niezależnych fixture szablonu.

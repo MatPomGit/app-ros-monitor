@@ -2,7 +2,7 @@
 
 Uniwersalne narzędzie do monitorowania i diagnostyki systemów ROS 2, niezależne od modelu robota. Korzysta z [lib-ros](https://github.com/MatPomGit/lib-ros).
 
-Wersja 0.1.0 w rozwoju: odczyt grafu, diagnostyka lokalna, inspekcja pojedynczej wiadomości oraz TF2 w CLI. Tryb mock działa bez ROS. Graficzny Explorer umożliwia przegląd grafu, lokalnych liczników i podgląd subskrypcji. Live Plotter wyświetla wybrane pola liczbowe, estymuje częstotliwość callbacków i eksportuje ograniczony bufor do CSV. Pełny rejestrator rosbag2 i odtwarzanie są planowane. ROS oznacza wyłącznie ROS 2.
+Wersja 0.1.0 w rozwoju: odczyt grafu, diagnostyka lokalna, inspekcja pojedynczej wiadomości oraz TF2 w CLI. Tryb mock działa bez ROS. Graficzny Explorer umożliwia przegląd grafu, lokalnych liczników i podgląd subskrypcji. Live Plotter wyświetla wybrane pola liczbowe, estymuje częstotliwość callbacków i eksportuje ograniczony bufor do CSV. Rejestrator rosbag2 zapisuje jawnie wskazane topiki; przegląd i eksport offline nie publikują komunikatów. ROS oznacza wyłącznie ROS 2.
 
 ## Interfejs graficzny
 
@@ -12,6 +12,18 @@ python src/ros_monitor_gui.py
 ```
 
 Wybierz mock lub native, domenę ROS i Connect. Wybierz topic oraz QoS, następnie Subscribe. Do wykresu wpisz ścieżkę pola, np. data lub linear_acceleration.x. W mock wybierz /demo/value. Eksport CSV zapisuje wyłącznie bieżący bufor do nowego pliku. Tryb native nie łączy się automatycznie po uruchomieniu.
+
+## Sesje pomiarowe ROS 2
+
+W autoryzowanym, aktywnym środowisku ROS 2 Jazzy z rosbag2:
+
+```bash
+python src/ros_sessions.py record /path/to/new-session /imu /scan --duration 60 --max-mib 1024
+python src/ros_sessions.py info /path/to/new-session/bag
+python src/ros_sessions.py export /path/to/new-session/bag /imu linear_acceleration.x /path/to/new.csv
+```
+
+Katalog nadrzędny musi istnieć. Ctrl+C kończy sesję; pliki nie są nadpisywane. Limit rozmiaru jest miękki. Brak odtwarzania do DDS. Rejestrator jest obecnie CLI.
 
 ## Szybki start
 

@@ -15,3 +15,5 @@ mock w pamięci / natywny ROS 2
 Kod diagnostyki i CLI znajduje się w src/ros_monitor.py. Backend wybrany jawnie; domyślny mock nie otwiera kontekstu ROS. Natywny klient powstaje z allow_writes=False. GUI w src/ros_monitor_gui.py używa QTimer i spin_once(0) na wątku właściciela klienta. Subskrypcje są zamykane przed klientem; brak blokującego read w GUI. CLI zwraca JSON na stdout; GUI przechowuje do 2000 próbek jednego pola w src/telemetry.py i pozwala jawnie wyeksportować CSV; brak automatycznego zapisu. Wersjonowany kontrakt zdarzeń szablonu pozostaje zarezerwowany dla przyszłego rejestratora.
 
 [Komponenty](docs/architecture/components.md) | [Przepływ danych](docs/architecture/data-flow.md) | [Model zagrożeń](docs/security/threat-model.md) | [Plan](docs/roadmap.md)
+
+Rejestracja sesji (`src/ros_sessions.py`) używa natywnego rosbag2 jako odrębnego procesu z własną grupą procesów, nie duplikuje transportu w lib-ros. Odczyt offline używa SequentialReader i deserializacji wybranego typu, bez węzła i publikacji. Schemat zdarzeń szablonu nie opisuje formatu bag.
