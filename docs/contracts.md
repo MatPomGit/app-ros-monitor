@@ -3,3 +3,7 @@
 Komendy graph i health zwracają lokalny graf i liczniki; tf zwraca translation_m i quaternion_xyzw, read zwraca ograniczoną reprezentację pojedynczej wiadomości oraz flagę truncated. Wynik to JSON na stdout; błędy są zgłaszane na stderr z kodem 1, nieprawidłowe argumenty z kodem 2. To eksperymentalny interfejs, nie format archiwizacji pomiarowej. Schemat events.schema.json pozostaje dla przyszłego rejestratora. Brak gwarancji kompletności DDS oraz synchronizacji zegarów.
 
 GUI korzysta z tych samych funkcji grafu i health oraz publicznego subscribe. Podgląd nie jest pełnym zrzutem komunikatu; pokazuje do 2000 znaków repr, bez historii i gwarancji kompletności. Tryb native jest jawnie wybierany, połączenie wymaga kliknięcia Connect.
+
+## Telemetria liczbowa
+
+Ścieżka pola to nazwy publicznych atrybutów oddzielone kropkami, bez indeksowania tablic. Akceptowane są skończone wartości liczbowe, nie bool. Bufor obejmuje ostatnich maksymalnie 2000 poprawnych próbek jednego pola; liczniki invalid i evicted informują o odrzuceniach. Częstotliwość to (n-1)/rozpiętość czasowa callbacków w ostatnich 5 s, przy maksymalnie 2000 timestampach, nie częstotliwość publikacji ani straty DDS. CSV zawiera backend, topic, message_type, field, received_monotonic_ns, received_wall_utc_ns, value. Czas odbioru jest lokalny; jednostki pozostają źródłowe. Eksport jest migawką, nie pełnym rejestrem badawczym.

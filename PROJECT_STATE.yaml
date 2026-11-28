@@ -11,7 +11,7 @@ device_validation_status: not_applicable
 pages_status: not_configured
 release_status: not_released
 source_version: 0.1.0
-next_action: validate_gui_and_native_ros2_then_implement_telemetry
+next_action: validate_plotter_and_native_ros2_then_implement_rosbag2
 blockers:
   - exact_sha_tests_pending
   - native_application_validation_not_run

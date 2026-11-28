@@ -21,7 +21,7 @@ class ExplorerTests(unittest.TestCase):
         w = self.window
         self.assertIsNone(w.ros)
         w.toggle_connection()
-        self.assertEqual(w.topics.count(), 1)
+        self.assertEqual(w.topics.count(), 2)
         w.topics.setCurrentRow(0)
         w.start_subscription()
         w.poll()
@@ -34,11 +34,26 @@ class ExplorerTests(unittest.TestCase):
         self.assertIsNone(w.ros)
         self.assertFalse(w.timer.isActive())
 
+    def test_numeric_plot_and_reset(self):
+        w = self.window
+        w.toggle_connection()
+        w.topics.setCurrentRow(1)
+        w.start_subscription()
+        for _ in range(3):
+            w.poll()
+        self.assertEqual(len(w.telemetry.samples), 3)
+        self.assertTrue(w.export.isEnabled())
+        self.assertIn("received: 3", w.rate_label.text())
+        self.assertEqual(len(w.curve.getData()[0]), 3)
+        w.disconnect()
+        self.assertIsNone(w.telemetry)
+        self.assertFalse(w.export.isEnabled())
+
     def test_reconnect(self):
         w = self.window
         for _ in range(2):
             w.toggle_connection()
-            self.assertEqual(w.topics.count(), 1)
+            self.assertEqual(w.topics.count(), 2)
             w.disconnect()
             self.assertEqual(w.topics.count(), 0)
 

@@ -1,17 +1,21 @@
 """ROS 2 Explorer: local, read-only desktop application."""
 import argparse
 import json
+from math import sin
 import sys
 from types import SimpleNamespace
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
-    QApplication, QComboBox, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
+    QApplication, QComboBox, QFileDialog, QHBoxLayout, QLabel, QLineEdit,
+    QListWidget, QListWidgetItem,
     QMainWindow, QPlainTextEdit, QPushButton, QSpinBox, QSplitter, QTabWidget,
     QVBoxLayout, QWidget,
 )
+import pyqtgraph as pg
 from lib_ros import RosClient
 from ros_monitor import demo_backend, graph, health
+from telemetry import Telemetry
 
 
 class Explorer(QMainWindow):
@@ -26,6 +30,9 @@ class Explorer(QMainWindow):
         self.signature = ()
         self.tick_count = 0
         self.demo_count = 0
+        self.telemetry = None
+        self.capture_backend = None
+        self.latest_preview = None
         self.backend_choice = QComboBox()
         self.backend_choice.addItems(["mock", "native"])
         self.domain = QSpinBox()
@@ -53,8 +60,19 @@ class Explorer(QMainWindow):
         self.stop = QPushButton("Stop")
         self.stop.setEnabled(False)
         self.stop.clicked.connect(self.stop_subscription)
+        self.field = QLineEdit("data")
+        self.field.setPlaceholderText("e.g. linear_acceleration.x")
+        self.rate_label = QLabel("Callback rate: n/a")
+        self.export = QPushButton("Export CSV snapshot")
+        self.export.setEnabled(False)
+        self.export.clicked.connect(self.export_snapshot)
+        self.plot = pg.PlotWidget()
+        self.plot.setLabel("bottom", "Local elapsed time", units="s")
+        self.plot.setLabel("left", "Numeric field (source units)")
+        self.plot.showGrid(x=True, y=True, alpha=0.25)
+        self.curve = self.plot.plot(pen=pg.mkPen("#4da3ff", width=2))
         controls = QHBoxLayout()
-        for widget in (QLabel("QoS"), self.qos, self.watch, self.stop):
+        for widget in (QLabel("QoS"), self.qos, QLabel("Field"), self.field, self.watch, self.stop):
             controls.addWidget(widget)
         left = QTabWidget()
         left.addTab(self.topics, "Topics")
@@ -63,6 +81,9 @@ class Explorer(QMainWindow):
         right = QWidget()
         layout = QVBoxLayout(right)
         layout.addLayout(controls)
+        layout.addWidget(self.rate_label)
+        layout.addWidget(self.plot, 3)
+        layout.addWidget(self.export)
         layout.addWidget(self.preview, 2)
         layout.addWidget(QLabel("Local health (not DDS loss or connectivity proof)"))
         layout.addWidget(self.diagnostics, 1)
@@ -126,23 +147,59 @@ class Explorer(QMainWindow):
         self.stop_subscription()
         topic, kind = item.data(Qt.ItemDataRole.UserRole)
         try:
+            self.telemetry = Telemetry(topic, kind, self.field.text().strip())
+            self.capture_backend = self.backend_choice.currentText()
+            self.latest_preview = None
+            self.curve.setData([], [])
+            self.export.setEnabled(False)
+            self.field.setEnabled(False)
             self.subscription = self.ros.subscribe(
                 topic, self.on_message, message_type=kind,
                 qos=10 if self.qos.currentText() == "default" else "sensor_data")
             self.preview.setPlainText(f"Waiting for {topic} ...")
             self.stop.setEnabled(True)
         except Exception as exc:
+            self.field.setEnabled(True)
             self.preview.setPlainText(f"Subscription error: {exc}")
 
     def on_message(self, message):
         content = repr(message)
-        self.preview.setPlainText(content[:2000] + ("\n[truncated]" if len(content) > 2000 else ""))
+        self.latest_preview = content[:2000] + ("\n[truncated]" if len(content) > 2000 else "")
+        if self.telemetry is not None:
+            self.telemetry.observe(message)
 
     def stop_subscription(self):
         if self.subscription is not None:
             handle, self.subscription = self.subscription, None
             handle.close()
         self.stop.setEnabled(False)
+        self.field.setEnabled(True)
+
+    def render_telemetry(self):
+        if self.telemetry is None:
+            return
+        series = self.telemetry
+        rate = series.rate()
+        text = "n/a" if rate is None else f"{rate:.1f} Hz"
+        self.rate_label.setText(f"Callback rate: {text} | received: {series.total} | "
+                                f"invalid field: {series.invalid} | evicted: {series.evicted}")
+        self.curve.setData(*series.plot_data())
+        self.export.setEnabled(bool(series.samples))
+        if self.latest_preview is not None:
+            self.preview.setPlainText(self.latest_preview)
+            self.latest_preview = None
+
+    def export_snapshot(self):
+        if self.telemetry is None or not self.telemetry.samples:
+            return
+        path, _ = QFileDialog.getSaveFileName(self, "Export local numeric snapshot", "", "CSV (*.csv)")
+        if not path:
+            return
+        try:
+            self.telemetry.export_csv(path, self.capture_backend)
+            self.statusBar().showMessage("Local CSV snapshot exported", 5000)
+        except OSError as exc:
+            self.statusBar().showMessage(f"Export failed: {exc}", 5000)
 
     def poll(self):
         if self.ros is None:
@@ -151,7 +208,11 @@ class Explorer(QMainWindow):
             if self.backend is not None and self.subscription is not None:
                 self.demo_count += 1
                 self.backend.emit("/demo", SimpleNamespace(data=f"Synthetic sample {self.demo_count}"))
-            self.ros.spin_once(0)
+                self.backend.emit("/demo/value", SimpleNamespace(data=sin(self.demo_count / 10)))
+            # Bound executor work per timer tick; never block waiting for messages.
+            for _ in range(16):
+                self.ros.spin_once(0)
+            self.render_telemetry()
             self.tick_count += 1
             if self.tick_count % 10 == 0:
                 self.refresh_graph()
@@ -173,6 +234,12 @@ class Explorer(QMainWindow):
                     self.preview.setPlainText(f"Cleanup error: {exc}")
             self.ros = self.backend = None
         self.signature = ()
+        self.telemetry = self.capture_backend = self.latest_preview = None
+        self.curve.setData([], [])
+        self.preview.clear()
+        self.rate_label.setText("Callback rate: n/a")
+        self.export.setEnabled(False)
+        self.field.setEnabled(True)
         self.topics.clear()
         for pane in (self.nodes, self.services, self.diagnostics):
             pane.clear()

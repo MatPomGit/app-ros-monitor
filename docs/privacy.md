@@ -6,3 +6,5 @@ Rejestr urządzeń pomiarowych i kontraktów: `MatPomGit/research-autopilot/cata
 Rejestr komputerów i sieci: `MatPomGit/homeserver-infra/docs/infrastructure/network/`.
 Dla adapterów zachowaj `equipment_id`, typ/wersję SDK, jednostki, współrzędne, źródła timestampów, kalibrację, parametry i status pomiarowy.
 Numer seryjny jest właściwością kanonicznego, kontrolowanego rejestru; nie publikuj go w publicznej dokumentacji bez decyzji właściciela.
+
+GUI przechowuje maksymalnie 2000 próbek wybranego pola w pamięci, usuwa je przy rozłączeniu i nie zapisuje ich automatycznie. Lokalny eksport CSV wymaga jawnego wyboru pliku. Nie umieszczaj rzeczywistej telemetrii w publicznym repozytorium ani logach CI.

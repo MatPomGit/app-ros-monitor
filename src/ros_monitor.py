@@ -36,7 +36,8 @@ def demo_backend():
     transform = SimpleNamespace(transform=SimpleNamespace(
         translation=SimpleNamespace(x=1.0, y=0.0, z=0.0),
         rotation=SimpleNamespace(x=0.0, y=0.0, z=0.0, w=1.0)))
-    return MockBackend({"/demo": "std_msgs/msg/String"},
+    return MockBackend({"/demo": "std_msgs/msg/String",
+                        "/demo/value": "std_msgs/msg/Float64"},
                        nodes=[("demo", "/")],
                        transforms={("map", "base_link", None): transform})
 

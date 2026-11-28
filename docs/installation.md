@@ -12,3 +12,5 @@ python src/ros_monitor.py --backend mock graph
 Tryb native wymaga aktywnego ROS 2 i interpretera zgodnego z jego ABI. Nie uruchamiaj go w nieautoryzowanej domenie DDS. Brak instalatora i wydania.
 
 GUI: `python -m pip install -r requirements-gui.txt`, następnie `python src/ros_monitor_gui.py`. Wersja Qt Widgets jest przypięta; zależności przechodnie nie są zamrożone hashami. Linux jest platformą referencyjną; Windows niezweryfikowany.
+
+Na Ubuntu GUI może wymagać systemowych bibliotek libegl1, libgl1, libxkbcommon0 i libdbus-1-3. CI instaluje je na izolowanym runnerze. PyQtGraph i NumPy są przypięte w requirements-gui.txt.
