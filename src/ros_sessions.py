@@ -1,6 +1,7 @@
 """Explicit ROS 2 bag recording and offline inspection; never publishes a bag."""
 import argparse
 import csv
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -28,9 +29,27 @@ def selected_topics(topics):
     return result
 
 
-def record(session, topics, *, domain=None, duration=60, max_bytes=1024**3):
+@contextmanager
+def cooperative_stop():
+    """Signals request a stop, never interrupt finalisation a second time."""
+    requested = False
+
+    def request_stop(signum, frame):
+        nonlocal requested
+        requested = True
+
+    previous = signal.signal(signal.SIGINT, request_stop)
+    try:
+        yield lambda: requested
+    finally:
+        signal.signal(signal.SIGINT, previous)
+
+
+def record(session, topics, *, domain=None, duration=60, max_bytes=1024**3,
+           should_stop=None):
     """Run native rosbag2 in a separate process group; interrupt for finalisation."""
     topics = selected_topics(topics)
+    should_stop = should_stop or (lambda: False)
     if not math.isfinite(duration) or not 0 < duration <= 86400 or max_bytes <= 0:
         raise ValueError("Invalid recording duration or size limit")
     if domain is not None and not 0 <= domain <= 232:
@@ -38,6 +57,8 @@ def record(session, topics, *, domain=None, duration=60, max_bytes=1024**3):
     executable = shutil.which("ros2")
     if not executable or os.name != "posix":
         raise RuntimeError("Recording requires a sourced ROS 2 installation on Linux")
+    if should_stop():
+        raise RuntimeError("Recording cancelled before launch")
     session = Path(session).absolute()
     session.mkdir(mode=0o700, parents=False, exist_ok=False)
     bag = session / "bag"
@@ -66,6 +87,9 @@ def record(session, topics, *, domain=None, duration=60, max_bytes=1024**3):
         save()
         deadline = time.monotonic() + duration
         while child.poll() is None:
+            if should_stop():
+                reason = "operator_stop"
+                break
             if time.monotonic() >= deadline:
                 reason = "duration_limit"
                 break
@@ -176,8 +200,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "record":
-            result = record(args.session, args.topics, domain=args.domain_id,
-                            duration=args.duration, max_bytes=args.max_mib * 1024**2)
+            with cooperative_stop() as should_stop:
+                result = record(args.session, args.topics, domain=args.domain_id,
+                                duration=args.duration, max_bytes=args.max_mib * 1024**2,
+                                should_stop=should_stop)
         elif args.command == "info":
             result = describe(args.bag)
         else:

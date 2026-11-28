@@ -24,12 +24,15 @@ class SessionManager(QWidget):
         self.process = QProcess(self)
         self.process.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         self.process.finished.connect(self.finished)
+        self.process.started.connect(self.deliver_stop)
         self.process.errorOccurred.connect(self.process_error)
         self.process.readyReadStandardOutput.connect(self.read_output)
         self.process.readyReadStandardError.connect(self.read_error)
         self.output = bytearray()
         self.errors = bytearray()
         self.operation = None
+        self.stop_requested = False
+        self.stop_sent = False
         self.temp = None
         self.bag = None
         self.primary = self.secondary = None
@@ -105,7 +108,7 @@ class SessionManager(QWidget):
         for widget in (self.start, self.open_bag, self.load_csv, self.compare):
             widget.setEnabled(not busy)
         self.load_bag.setEnabled(not busy and self.bag is not None and self.signal.count() > 0)
-        self.stop.setEnabled(busy and self.operation == "record")
+        self.stop.setEnabled(busy and self.operation == "record" and not self.stop_requested)
 
     def launch(self, operation, args):
         if self.busy:
@@ -113,6 +116,7 @@ class SessionManager(QWidget):
         self.output.clear()
         self.errors.clear()
         self.operation = operation
+        self.stop_requested = self.stop_sent = False
         self.set_busy(True)
         self.status.setPlainText(f"{operation}: running")
         script = str(Path(__file__).with_name("ros_sessions.py"))
@@ -155,13 +159,23 @@ class SessionManager(QWidget):
         self.launch("record", args)
 
     def stop_record(self):
-        if self.operation == "record" and self.process.processId():
-            try:
-                os.kill(self.process.processId(), signal.SIGINT)
-                self.stop.setEnabled(False)
-                self.status.setPlainText("Stopping; waiting for rosbag2 finalisation")
-            except (OSError, AttributeError) as exc:
-                self.status.setPlainText(str(exc))
+        if self.operation != "record":
+            return
+        self.stop_requested = True
+        self.stop.setEnabled(False)
+        self.status.setPlainText("Stopping; waiting for rosbag2 finalisation")
+        self.deliver_stop()
+
+    def deliver_stop(self):
+        if (self.operation != "record" or not self.stop_requested
+                or self.stop_sent or not self.process.processId()):
+            return
+        try:
+            os.kill(self.process.processId(), signal.SIGINT)
+            self.stop_sent = True
+        except (OSError, AttributeError) as exc:
+            self.status.setPlainText(str(exc))
+            self.stop.setEnabled(True)
 
     def choose_bag(self):
         path = QFileDialog.getExistingDirectory(self, "Select finalized rosbag2 directory")
