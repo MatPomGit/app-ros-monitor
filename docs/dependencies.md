@@ -1,6 +1,6 @@
 # Zależności
 
-- lib-ros 0.2.0, SHA 302ea868aaece3732a7d8bbb1fd1ef57989c7c03 w requirements-ros.txt. Kandydat PR #2, nie wydanie; licencja nieustalona, blokuje dystrybucję.
+- lib-ros 0.2.0, SHA 302ea868aaece3732a7d8bbb1fd1ef57989c7c03 w requirements-ros.txt. PR #2 scalony, przypięty SHA pozostaje bez publicznego wydania; licencja nieustalona, blokuje dystrybucję.
 - PySide6-Essentials 6.8.3, NumPy 1.26.4, PyQtGraph 0.13.7 (requirements-gui.txt). Zależności przechodnie nie są zamrożone hashami.
 - ROS 2 Jazzy, rclpy, tf2_ros, rosbag2_py, rosbag2 SQLite3; pakiety systemowe instalowane osobno, nie kopiowane do wheel.
 - CI: obraz ROS przypięty digestem, pakiety APT niezamrożone; requirements-ci.txt przypina bezpośrednie zależności walidatorów.

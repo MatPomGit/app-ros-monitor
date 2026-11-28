@@ -1,5 +1,7 @@
 # Historia zmian
 
+- 2026-11-28: odporność zatrzymywania rejestracji na wielokrotne SIGINT, testy regresji i aktualizacja dowodów po scaleniu kandydata.
+
 ## [0.2.0-rc.1] - 2026-11-28 (kandydat, bez publikacji)
 
 - Instalowalny pakiet Python, entrypointy, natywna walidacja klienta ROS 2 Jazzy i konsolidacja dokumentacji. Wydanie zablokowane do spełnienia bramek.

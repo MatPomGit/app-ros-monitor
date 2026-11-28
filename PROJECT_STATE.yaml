@@ -14,9 +14,9 @@ source_version: 0.2.0-rc.1
 next_action: verify_candidate_ci_independent_review_and_owner_release_decision
 blockers:
   - exact_sha_tests_pending
-  - native_candidate_validation_pending
+  - new_revision_native_regression_pending
   - independent_review_pending
-  - lib_ros_candidate_unmerged_and_unlicensed
+  - lib_ros_license_undecided
   - dependency_and_privacy_audit_pending
   - publisher_approval_pending
   - confirm_license_and_publication_rights

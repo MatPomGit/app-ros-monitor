@@ -38,4 +38,6 @@ Testy analizy offline sprawdzają precyzję timestampów, limit próbek, statyst
 
 Profile/TF2: test_profiles_tf.py sprawdza JSON, walidację, brak nadpisania, lookup na MockBackend i ograniczony ślad. GUI offscreen sprawdza konfigurację bez połączenia oraz renderowanie. Natywny lookup TF2 w kodzie aplikacji jest objęty nowym testem; GUI native na fizycznym robocie pozostaje NOT_RUN.
 
-Kandydat: CI buduje wheel i instaluje go w środowisku testowym, uruchamia entrypointy poza katalogiem źródeł. Natywny job instaluję przypięty wheel lib-ros bez sieci w kontenerze Jazzy i wykonuje tests/native_monitor.py: graf, read, subskrypcja, TF2 i blokada publish. Wynik bieżącego SHA wymaga sprawdzenia w Actions.
+Kandydat: CI buduje wheel i instaluje go w środowisku testowym, uruchamia entrypointy poza katalogiem źródeł. Natywny job instaluje przypięty wheel lib-ros bez sieci w kontenerze Jazzy i wykonuje tests/native_monitor.py: graf, read, subskrypcja, TF2 i blokada publish. Wynik bieżącego SHA wymaga sprawdzenia w Actions.
+
+Odbiór poprzedniego kandydata: SHA 956867dab939be98ac66c7e53ac8a87dabfca28c, oba workflow PASS. Regresja zatrzymania sesji sprawdza kooperacyjne żądanie SIGINT, pojedynczą finalizację procesu i ochronę przed powtórnym sygnałem GUI. Bieżąca zmiana wymaga ponownego CI.

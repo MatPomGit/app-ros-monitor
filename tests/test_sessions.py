@@ -1,5 +1,6 @@
 """Offline regression for recording boundaries and finalisation."""
 import json
+import signal
 from pathlib import Path
 import sys
 import tempfile
@@ -7,7 +8,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from ros_sessions import record, selected_topics
+from ros_sessions import cooperative_stop, record, selected_topics
 
 
 class SessionTests(unittest.TestCase):
@@ -44,6 +45,34 @@ class SessionTests(unittest.TestCase):
             self.assertEqual(result["status"], "complete")
             self.assertEqual(json.loads((session / "session.json").read_text())["stop_reason"],
                              "duration_limit")
+
+    def test_cooperative_signal_handler_is_idempotent(self):
+        previous = signal.getsignal(signal.SIGINT)
+        with cooperative_stop() as stopped:
+            self.assertFalse(stopped())
+            handler = signal.getsignal(signal.SIGINT)
+            handler(signal.SIGINT, None)
+            handler(signal.SIGINT, None)
+            self.assertTrue(stopped())
+        self.assertEqual(signal.getsignal(signal.SIGINT), previous)
+
+    def test_operator_stop_finalises_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            session = Path(tmp) / "session"
+            child = Mock(pid=123, returncode=0)
+            child.poll.return_value = None
+            def start(*args, **kwargs):
+                bag = session / "bag"
+                bag.mkdir()
+                (bag / "metadata.yaml").write_text("synthetic fixture")
+                return child
+            with patch("ros_sessions.shutil.which", return_value="/usr/bin/ros2"), \
+                 patch("ros_sessions.subprocess.Popen", side_effect=start), \
+                 patch("ros_sessions.os.killpg") as stop:
+                result = record(session, ["/imu"], should_stop=Mock(side_effect=[False, True]))
+            stop.assert_called_once_with(123, signal.SIGINT)
+            self.assertEqual(result["stop_reason"], "operator_stop")
+            self.assertEqual(result["status"], "complete")
 
     def test_early_exit_is_incomplete(self):
         with tempfile.TemporaryDirectory() as tmp:
