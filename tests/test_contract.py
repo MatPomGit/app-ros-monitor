@@ -143,8 +143,9 @@ class ContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
             p = root / "PROJECT_STATE.yaml"
-            p.write_text(p.read_text(encoding="utf-8").replace(
-                'source_version: 0.1.0', 'source_version: 9.9.9'), encoding="utf-8")
+            state = yaml.safe_load(p.read_text(encoding="utf-8"))
+            state["source_version"] = "9.9.9"
+            p.write_text(yaml.safe_dump(state), encoding="utf-8")
             self.assertIn("VERSION: state/source version mismatch", check(root))
 
     def release_fixture(self, root: Path, checksum: str) -> Path:

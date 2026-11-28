@@ -2,7 +2,20 @@
 
 Uniwersalne narzędzie do monitorowania i diagnostyki systemów ROS 2, niezależne od modelu robota. Korzysta z [lib-ros](https://github.com/MatPomGit/lib-ros).
 
-Wersja 0.1.0 w rozwoju: odczyt grafu, diagnostyka lokalna, inspekcja pojedynczej wiadomości oraz TF2 w CLI. Tryb mock działa bez ROS. Graficzny Explorer umożliwia przegląd grafu, lokalnych liczników i podgląd subskrypcji. Live Plotter wyświetla wybrane pola liczbowe, estymuje częstotliwość callbacków i eksportuje ograniczony bufor do CSV. Rejestrator rosbag2 zapisuje jawnie wskazane topiki; przegląd i eksport offline nie publikują komunikatów. ROS oznacza wyłącznie ROS 2.
+Kandydat 0.2.0-rc.1 (bez wydania): odczyt grafu, diagnostyka lokalna, inspekcja pojedynczej wiadomości oraz TF2 w CLI. Tryb mock działa bez ROS. Graficzny Explorer umożliwia przegląd grafu, lokalnych liczników i podgląd subskrypcji. Live Plotter wyświetla wybrane pola liczbowe, estymuje częstotliwość callbacków i eksportuje ograniczony bufor do CSV. Rejestrator rosbag2 zapisuje jawnie wskazane topiki; przegląd i eksport offline nie publikują komunikatów. ROS oznacza wyłącznie ROS 2.
+
+## Instalacja i uruchomienie
+
+W izolowanym środowisku Python 3.11+ (natywny Jazzy: systemowy Python 3.12 na Ubuntu 24.04):
+
+```bash
+python -m pip install -r requirements-ros.txt -r requirements-gui.txt
+python -m pip install --no-deps .
+ros-monitor graph
+ros-monitor-gui
+```
+
+Pakiet korzysta z przypiętego kandydata lib-ros. Nie jest publicznie wydanym pakietem. Tryb native wymaga wcześniej aktywowanego ROS 2.
 
 ## Interfejs graficzny
 

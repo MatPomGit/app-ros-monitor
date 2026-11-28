@@ -1,6 +1,9 @@
-# Zależności i łańcuch dostaw
+# Zależności
 
-Zapisz każdy runtime, SDK, manager pakietów, licencję, pakiet i przypiętą wersję/SHA/digest. Plik blokady odpowiedni do platformy jest częścią projektu produkcyjnego.
-Repozytoria prywatne i Github Packages mają odrębne reguły uwierzytelniania. Dostęp GitHub App do kodu nie oznacza automatycznego dostępu do prywatnych pakietów.
-Repozytoria nadrzędne `arc-*` powinny odczytywać zdalny HEAD każdej zależności w trybie audytu bieżącego, ale odtwarzać badanie `msc-*` na historycznie przypiętych wersjach.
-Wymagana osobna weryfikacja licencji SDK, modeli i assetów, także Unity oraz rozszerzeń natywnych.
+- lib-ros 0.2.0, SHA 302ea868aaece3732a7d8bbb1fd1ef57989c7c03 w requirements-ros.txt. Kandydat PR #2, nie wydanie; licencja nieustalona, blokuje dystrybucję.
+- PySide6-Essentials 6.8.3, NumPy 1.26.4, PyQtGraph 0.13.7 (requirements-gui.txt). Zależności przechodnie nie są zamrożone hashami.
+- ROS 2 Jazzy, rclpy, tf2_ros, rosbag2_py, rosbag2 SQLite3; pakiety systemowe instalowane osobno, nie kopiowane do wheel.
+- CI: obraz ROS przypięty digestem, pakiety APT niezamrożone; requirements-ci.txt przypina bezpośrednie zależności walidatorów.
+- Build: setuptools>=68. Wersja i audyt dystrybucji zależności pozostają do potwierdzenia.
+
+Nie deklarujemy zgodności licencyjnej ani braku podatności bez audytu. PySide6 wymaga osobnego sprawdzenia warunków dystrybucji Qt; biblioteka i aplikacja wymagają decyzji właściciela o licencji.

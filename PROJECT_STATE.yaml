@@ -10,9 +10,13 @@ evidence_status: not_run
 device_validation_status: not_applicable
 pages_status: not_configured
 release_status: not_released
-source_version: 0.1.0
-next_action: validate_profiles_tf_and_consolidate_release_readiness
+source_version: 0.2.0-rc.1
+next_action: verify_candidate_ci_independent_review_and_owner_release_decision
 blockers:
   - exact_sha_tests_pending
-  - native_application_validation_not_run
+  - native_candidate_validation_pending
+  - independent_review_pending
+  - lib_ros_candidate_unmerged_and_unlicensed
+  - dependency_and_privacy_audit_pending
+  - publisher_approval_pending
   - confirm_license_and_publication_rights

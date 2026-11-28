@@ -1,6 +1,6 @@
 # Wydawanie aplikacji `app-*`
 
-**Stan szablonu: SCAFFOLD / NOT_RELEASED.** Zmiana kodu, zielony CI, poprawny `release-evidence.json` ani automatyczny `PASS` walidatora nie stanowią autoryzacji wydania. Wydanie aplikacji i osobna publikacja GitHub Pages mają **odrębne bramki**.
+**Stan: 0.2.0-rc.1 / NOT_RELEASED / HOLD.** Licencja aplikacji i lib-ros nieustalona; niezależna recenzja, audyt zależności, kontrola danych i zgoda właściciela pozostają wymagane. Zmiana kodu, zielony CI, poprawny `release-evidence.json` ani automatyczny `PASS` walidatora nie stanowią autoryzacji wydania. Wydanie aplikacji i osobna publikacja GitHub Pages mają **odrębne bramki**.
 
 ## 1. Wersjonowanie i tożsamość wydania
 

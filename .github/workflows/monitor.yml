@@ -47,6 +47,15 @@ jobs:
           QT_QPA_PLATFORM: offscreen
         run: python -m unittest discover -s tests/gui -v
       - run: python -m unittest discover -s tests -p test_sessions.py -v
+      - name: Build and verify installable candidate
+        run: |
+          python -m pip wheel --no-deps . -w /tmp/monitor-wheel
+          python -m pip install --no-deps /tmp/monitor-wheel/app_ros_monitor-*.whl
+          python -m pip check
+          cd /tmp
+          ros-monitor graph
+          ros-monitor-sessions --help
+          ros-monitor-gui --help
   native-sessions:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -55,7 +64,13 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - name: Native synthetic ROS 2 Jazzy session
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Build pinned library wheel
+        run: |
+          python -m pip wheel --no-deps -r requirements-ros.txt -w /tmp/lib-ros-wheel
+      - name: Native synthetic ROS 2 Jazzy session and monitor
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
@@ -63,5 +78,5 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           base='ros@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6'
           docker pull "$base"
-          printf 'FROM %s\nRUN apt-get update && apt-get install -y --no-install-recommends ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-default-plugins && rm -rf /var/lib/apt/lists/*\n' "$base" | docker build -t monitor-ros2-ci -
-          docker run --rm --network none -v "$PWD:/workspace:ro" -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST monitor-ros2-ci bash -c 'source /opt/ros/jazzy/setup.bash && python3 /workspace/tests/native_sessions.py'
+          printf 'FROM %s\nRUN apt-get update && apt-get install -y --no-install-recommends ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-default-plugins ros-jazzy-tf2-ros-py python3-pip && rm -rf /var/lib/apt/lists/*\n' "$base" | docker build -t monitor-ros2-ci -
+          docker run --rm --network none -v "$PWD:/workspace:ro" -v /tmp/lib-ros-wheel:/wheels:ro -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST monitor-ros2-ci bash -c 'source /opt/ros/jazzy/setup.bash && python3 -m pip install --no-index --no-deps --target /tmp/monitor-lib /wheels/lib_ros-*.whl && export PYTHONPATH=/tmp/monitor-lib:$PYTHONPATH && python3 /workspace/tests/native_sessions.py && python3 /workspace/tests/native_monitor.py'
