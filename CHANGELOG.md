@@ -1,5 +1,7 @@
 # Historia zmian
 
+- 2026-11-28: profile urządzeń JSON i odczytowa wizualizacja TF2 z trajektorią XY.
+
 - 2026-11-28: graficzny Session Manager, kontrola sesji w QProcess, porównanie dwóch sygnałów, statystyki i odtwarzanie kursora offline.
 
 - 2026-11-28: CLI sesji ROS 2 rosbag2, limity, manifest, odczyt offline i eksport CSV, test syntetyczny Jazzy.

@@ -12,3 +12,5 @@ GUI przechowuje maksymalnie 2000 próbek wybranego pola w pamięci, usuwa je prz
 Sesje rosbag2 zawierają pełne komunikaty wybranych topiców, mogą zawierać dane osobowe i identyfikatory. Przed zapisem operator wybiera autoryzowany zakres, lokalny katalog poza repozytorium i reguły retencji. Brak szyfrowania aplikacyjnego; limit rozmiaru jest miękki, a zapis po awarii może wymagać odzyskania. Nie udostępniaj rzeczywistych bagów ani manifestów publicznie.
 
 Podgląd bag tworzy lokalny plik tymczasowy z wybranymi wartościami, usuwany po zakończeniu operacji. Po awarii procesu plik może pozostać; stosuj kontrolowane lokalne miejsce tymczasowe. Porównywanie nie wykonuje transferu danych.
+
+Profile mogą ujawniać domeny, nazwy topiców i ramek. Zapisuj je lokalnie, nie publikuj konfiguracji rzeczywistych stanowisk. Ślad TF2 może ujawnić pozycję robota, pozostaje w pamięci GUI.

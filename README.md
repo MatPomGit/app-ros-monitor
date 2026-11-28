@@ -13,6 +13,10 @@ python src/ros_monitor_gui.py
 
 Wybierz mock lub native, domenę ROS i Connect. Wybierz topic oraz QoS, następnie Subscribe. Do wykresu wpisz ścieżkę pola, np. data lub linear_acceleration.x. W mock wybierz /demo/value. Eksport CSV zapisuje wyłącznie bieżący bufor do nowego pliku. Tryb native nie łączy się automatycznie po uruchomieniu.
 
+## Profile i TF2
+
+Load/Save profile zapisuje lokalny JSON z backendem, domeną, QoS, polem, listą topiców i parą ramek. Wczytanie nie uruchamia żadnego połączenia. Zakładka TF2 / Trajectory pokazuje pozycję XYZ, orientację yaw i ślad XY dla wybranej pary ramek; uruchom Start TF2 tracking. Tryb mock pokazuje statyczną transformację map/base_link. To diagnostyka 2D, nie pełne drzewo TF ani mapa SLAM.
+
 ## Sesje pomiarowe ROS 2
 
 W autoryzowanym, aktywnym środowisku ROS 2 Jazzy z rosbag2:

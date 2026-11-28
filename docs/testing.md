@@ -35,3 +35,5 @@ Telemetria: `python -m unittest discover -s tests -p test_telemetry.py -v`. Test
 Sesje: `python -m unittest discover -s tests -p test_sessions.py -v` sprawdza granice listy topiców, zakończenie, manifest i brak nadpisania. Osobny job natywny uruchamia `tests/native_sessions.py` w przypiętym kontenerze Jazzy bez sieci zewnętrznej: syntetyczny Float64, rejestracja, odczyt i eksport. Wyniki należy weryfikować dla bieżącego SHA; brak testu fizycznego sprzętu.
 
 Testy analizy offline sprawdzają precyzję timestampów, limit próbek, statystyki i niepoprawne CSV. Test offscreen sprawdza porównanie, kursor i pauzę. Natywne sesje z poprzedniego SHA a334de29faf0d65daf05a61439af95ccf6f4adca uzyskały [PASS](https://github.com/MatPomGit/app-ros-monitor/actions/runs/46156080302/job/141012918506); nowy SHA wymaga własnego wyniku. Nie oznacza to walidacji GUI z fizycznym robotem.
+
+Profile/TF2: test_profiles_tf.py sprawdza JSON, walidację, brak nadpisania, lookup na MockBackend i ograniczony ślad. GUI offscreen sprawdza konfigurację bez połączenia oraz renderowanie. Natywne śledzenie TF2 w aplikacji pozostaje NOT_RUN.

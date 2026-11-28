@@ -17,6 +17,8 @@ from lib_ros import RosClient
 from ros_monitor import demo_backend, graph, health
 from telemetry import Telemetry
 from session_gui import SessionManager
+from device_profiles import DeviceProfile
+from tf_gui import TransformView
 
 
 class Explorer(QMainWindow):
@@ -43,6 +45,12 @@ class Explorer(QMainWindow):
         self.connect_button = QPushButton("Connect")
         self.connect_button.clicked.connect(self.toggle_connection)
         self.connection = QLabel("Disconnected")
+        self.profile_name = QLineEdit("Local robot")
+        self.profile_name.setMaximumWidth(140)
+        self.load_profile_button = QPushButton("Load profile")
+        self.load_profile_button.clicked.connect(self.load_profile)
+        self.save_profile_button = QPushButton("Save profile")
+        self.save_profile_button.clicked.connect(self.save_profile)
         bar = QHBoxLayout()
         for widget in (QLabel("Backend"), self.backend_choice, QLabel("ROS domain"),
                        self.domain, self.connect_button, self.connection):
@@ -95,15 +103,58 @@ class Explorer(QMainWindow):
         root = QWidget()
         layout = QVBoxLayout(root)
         layout.addLayout(bar)
+        profiles = QHBoxLayout()
+        for widget in (QLabel("Profile"), self.profile_name, self.load_profile_button, self.save_profile_button):
+            profiles.addWidget(widget)
+        layout.addLayout(profiles)
         layout.addWidget(splitter)
         self.sessions = SessionManager()
+        self.transforms = TransformView()
         self.main_tabs = QTabWidget()
         self.main_tabs.addTab(root, "Explorer")
         self.main_tabs.addTab(self.sessions, "Sessions")
+        self.main_tabs.addTab(self.transforms, "TF2 / Trajectory")
         self.setCentralWidget(self.main_tabs)
         self.timer = QTimer(self)
         self.timer.setInterval(100)
         self.timer.timeout.connect(self.poll)
+
+    def apply_profile(self, profile):
+        if self.ros is not None or self.sessions.busy or self.transforms.busy:
+            raise ValueError("Disconnect and stop active operations before applying a profile")
+        self.profile_name.setText(profile.name)
+        self.backend_choice.setCurrentText(profile.backend)
+        self.domain.setValue(profile.domain)
+        self.qos.setCurrentText(profile.qos)
+        self.field.setText(profile.field)
+        self.sessions.domain.setValue(profile.domain)
+        self.sessions.topics.setText(" ".join(profile.topics))
+        self.transforms.backend.setCurrentText(profile.backend)
+        self.transforms.domain.setValue(profile.domain)
+        self.transforms.target.setText(profile.target_frame)
+        self.transforms.source.setText(profile.source_frame)
+
+    def load_profile(self):
+        path, _ = QFileDialog.getOpenFileName(self, "Load local robot profile", "", "JSON (*.json)")
+        if path:
+            try:
+                self.apply_profile(DeviceProfile.load(path))
+                self.statusBar().showMessage("Profile applied; no connection started", 5000)
+            except (OSError, ValueError, TypeError) as exc:
+                self.statusBar().showMessage(str(exc), 5000)
+
+    def save_profile(self):
+        try:
+            profile = DeviceProfile(self.profile_name.text(), self.backend_choice.currentText(),
+                self.domain.value(), self.qos.currentText(), self.field.text().strip(),
+                tuple(self.sessions.topics.text().split()), self.transforms.target.text(),
+                self.transforms.source.text())
+            path, _ = QFileDialog.getSaveFileName(self, "Save new local profile", "", "JSON (*.json)")
+            if path:
+                profile.save(path)
+                self.statusBar().showMessage("Profile saved", 5000)
+        except (OSError, ValueError, TypeError) as exc:
+            self.statusBar().showMessage(str(exc), 5000)
 
     def toggle_connection(self):
         if self.ros is not None:
@@ -256,7 +307,7 @@ class Explorer(QMainWindow):
         self.stop.setEnabled(False)
 
     def closeEvent(self, event):
-        if not self.sessions.shutdown():
+        if not self.sessions.shutdown() or not self.transforms.shutdown():
             event.ignore()
             return
         self.disconnect()

@@ -15,3 +15,7 @@ Nowy katalog sesji zawiera session.json (schema_version=1, lista topiców, domen
 ## Podgląd offline
 
 Session Manager otwiera finalizowany bag SQLite3 i wybiera topic oraz pole; eksport pomocniczy skanuje do 100 000 wiadomości, wykres obejmuje pierwszych do 10 000 poprawnych wartości. Obsługuje również istniejące CSV formatu bag. Wymaga jednorodnego typu, topicu i pola w serii, skończonych wartości oraz niemalejących timestampów. Porównanie wymaga zgodności typu i pola, nie potwierdza zgodności jednostek lub kalibracji. Czas każdej serii jest względny względem pierwszej próbki. Statystyki opisują tylko wczytany zakres (odchylenie populacyjne). Replay to przesuwanie kursora po wykresie, bez publikacji.
+
+## Profile i TF2
+
+JSON schema_version=1: name, backend (mock/native), domain (-1 dziedziczy środowisko), qos, field, topics (jawna lista), target_frame, source_frame. Wczytanie jedynie ustawia pola; wymaga nieaktywnej sesji. TF2 zwraca XYZ w metrach, quaternion xyzw i yaw z normalizowanego kwaternionu. Znacznik źródłowy pochodzi z header.stamp, jeśli istnieje. Ślad XY przechowuje do 2000 punktów, pomija powtórzony timestamp i resetuje historię przy cofnięciu zegara. Nie jest pełną trajektorią 3D ani dowodem ciągłości pomiaru.

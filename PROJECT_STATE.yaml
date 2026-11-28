@@ -11,7 +11,7 @@ device_validation_status: not_applicable
 pages_status: not_configured
 release_status: not_released
 source_version: 0.1.0
-next_action: validate_session_manager_then_add_device_profiles_and_tf_view
+next_action: validate_profiles_tf_and_consolidate_release_readiness
 blockers:
   - exact_sha_tests_pending
   - native_application_validation_not_run
