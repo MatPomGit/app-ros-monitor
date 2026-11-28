@@ -7,3 +7,5 @@
 - Build: setuptools>=68. Wersja i audyt dystrybucji zależności pozostają do potwierdzenia.
 
 Nie deklarujemy zgodności licencyjnej ani braku podatności bez audytu. PySide6 wymaga osobnego sprawdzenia warunków dystrybucji Qt; biblioteka i aplikacja wymagają decyzji właściciela o licencji.
+
+Testy symulacyjne używają app-ros-sim (SHA 1fe49abfb70288b9df21ece37d4cc13035165b5b, config/simulation-revision.txt) i jego obrazu. Nie jest to zależność wykonawcza ROS Monitor. Lokalny model SDF został usunięty z tego PR; kanoniczny model znajduje się w app-ros-sim.

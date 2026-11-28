@@ -80,3 +80,37 @@ jobs:
           docker pull "$base"
           printf 'FROM %s\nRUN apt-get update && apt-get install -y --no-install-recommends ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-default-plugins ros-jazzy-tf2-ros-py python3-pip && rm -rf /var/lib/apt/lists/*\n' "$base" | docker build -t monitor-ros2-ci -
           docker run --rm --network none -v "$PWD:/workspace:ro" -v /tmp/lib-ros-wheel:/wheels:ro -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST monitor-ros2-ci bash -c 'source /opt/ros/jazzy/setup.bash && python3 -m pip install --no-index --no-deps --target /tmp/monitor-lib /wheels/lib_ros-*.whl && export PYTHONPATH=/tmp/monitor-lib:$PYTHONPATH && python3 /workspace/tests/native_sessions.py && python3 /workspace/tests/native_monitor.py'
+  gazebo-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Test consumer against pinned ROS Sim container
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          sim_sha="$(cat config/simulation-revision.txt)"
+          [[ "$sim_sha" =~ ^[0-9a-f]{40}$ ]]
+          git init /tmp/ros-sim-source
+          git -C /tmp/ros-sim-source fetch --depth 1 https://github.com/MatPomGit/app-ros-sim.git "$sim_sha"
+          git -C /tmp/ros-sim-source checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/ros-sim-source rev-parse HEAD)" = "$sim_sha"
+          echo "ROS Sim SHA: $sim_sha"
+          docker build -t monitor-sim-base /tmp/ros-sim-source
+          printf 'FROM monitor-sim-base\nUSER root\nRUN apt-get update && apt-get install -y --no-install-recommends ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-default-plugins && rm -rf /var/lib/apt/lists/*\nUSER 10001:10001\n' | docker build -t monitor-gazebo-ci -
+          python -m pip wheel --no-deps -r requirements-ros.txt -w /tmp/gazebo-wheels
+          network="monitor-sim-${GITHUB_RUN_ID}"
+          docker network create --internal "$network"
+          trap 'docker network rm "$network"' EXIT
+          docker run --rm --network "$network" --cap-drop ALL --security-opt no-new-privileges \
+            -v "$PWD:/workspace:ro" -v /tmp/gazebo-wheels:/wheels:ro \
+            -e ROS_SIM_ISOLATED=1 -e ROS_DOMAIN_ID=87 -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
+            -e GZ_PARTITION=monitor_ci monitor-gazebo-ci bash -c 'python3 -m pip install --no-index --no-deps --target /tmp/monitor-lib /wheels/lib_ros-*.whl && export PYTHONPATH=/tmp/monitor-lib:$PYTHONPATH && timeout 150 python3 /workspace/tests/gazebo_e2e.py'

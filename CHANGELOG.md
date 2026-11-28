@@ -1,5 +1,9 @@
 # Historia zmian
 
+- 2026-11-28: przeniesienie własności modelu i supervisora do app-ros-sim; CI korzysta z przypiętego obrazu jako zewnętrznego środowiska.
+
+- 2026-11-28: scenariusz symulacyjny Gazebo Harmonic i test E2E ROS 2 Jazzy, utrata i odzyskanie komunikacji, TF2 i rosbag2; bez wymagania fizycznego robota.
+
 - 2026-11-28: odporność zatrzymywania rejestracji na wielokrotne SIGINT, testy regresji i aktualizacja dowodów po scaleniu kandydata.
 
 ## [0.2.0-rc.1] - 2026-11-28 (kandydat, bez publikacji)
