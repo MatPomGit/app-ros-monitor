@@ -1,5 +1,7 @@
 # Historia zmian
 
+- 2026-11-28: rdzeń diagnostyczny, CLI i integracja lib-ros 0.2.0 przypięta do SHA; bez wydania.
+
 ## [Unreleased]
 
 - 2026-11-20: wydzielono źródła GitHub Pages w `pages/` zamiast `docs/`, wprowadzono allowlistę i wykrywanie instrukcji agentowych oraz notatek redakcyjnych. Usunięto `CONTRIBUTING.md` i powiązane odsyłacze.

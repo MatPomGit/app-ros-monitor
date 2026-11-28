@@ -1,37 +1,25 @@
-# REPLACE_APP_TITLE
+# ROS Monitor
 
-**Rodzaj:** `app-*` · **Etap:** scaffold · **Status pomiarowy:** NOT_VERIFIED.
+Uniwersalne narzędzie do monitorowania i diagnostyki systemów ROS 2, niezależne od modelu robota. Korzysta z [lib-ros](https://github.com/MatPomGit/lib-ros).
 
-## Funkcja i odbiorcy
+Wersja 0.1.0 w rozwoju: odczyt grafu, diagnostyka lokalna, inspekcja pojedynczej wiadomości oraz TF2 w CLI. Tryb mock działa bez ROS. Interfejs graficzny, rejestracja i odtwarzanie są planowane.
 
-REPLACE: zdefiniuj pojedynczą funkcję aplikacji, odbiorców, środowiska wykonania i granicę odpowiedzialności.
-
-## Integracja
-
-Interfejsy i formaty danych: [docs/contracts.md](docs/contracts.md). 
-
-Aparatura: [docs/hardware.md](docs/hardware.md).
-
-
-Programy badawcze i projekty `msc-*` instalują określone wydanie, nigdy nie kopiują całego źródła.
-
-## Stan
-
-`config/component.json` określa docelową platformę i transport danych; `config/release-gate.json` blokuje wydanie do zakończenia testów.
-
-## Walidacja szkieletu
+## Szybki start
 
 ```bash
-python -m pip install -r requirements-ci.txt
-python scripts/validate_repository.py --phase scaffold
-python -m unittest discover -s tests -v
-
-# Po skonfigurowaniu aplikacji można wykonać smoke test CLI:
-python src/example_cli.py --output outputs/example.synthetic.json
+python -m pip install -r requirements-ros.txt
+python src/ros_monitor.py --backend mock graph
+python src/ros_monitor.py --backend mock health
+python src/ros_monitor.py --backend mock tf map base_link
 ```
 
-Konfiguracja metadanych: `python scripts/init_app.py --help`. Wzorcowe CLI `src/example_cli.py` emituje wyłącznie zdarzenie syntetyczne; nie jest aplikacją produkcyjną ani adapterem sprzętu.
+W autoryzowanym środowisku ROS 2, po aktywacji zgodnego runtime:
 
-Rozpocznij od [TEMPLATE_SETUP.md](TEMPLATE_SETUP.md). Strukturę dokumentów oraz automatyczne limity znaków opisuje [standard dokumentacji](docs/documentation.md). 
+```bash
+python src/ros_monitor.py --backend native graph
+python src/ros_monitor.py --backend native read /scan --type sensor_msgs/msg/LaserScan --qos sensor_data
+```
 
-Architektura, zagrożenia i ADR pozostają w stanie scaffold do czasu opracowania rzeczywistego projektu. Strona Pages jest opcjonalna i korzysta tylko z odrębnego `pages/`; nie jest bazą danych.
+Domyślnie działa mock. Aplikacja nie wysyła komend do robota, nie zapisuje telemetrii automatycznie i nie korzysta z zewnętrznych usług. Dane terminala mogą być wrażliwe. Walidacja sprzętowa, licencja i wydanie pozostają otwarte.
+
+[Plan](docs/roadmap.md) | [Instalacja](docs/installation.md) | [Architektura](ARCHITECTURE.md) | [Testy](docs/testing.md)

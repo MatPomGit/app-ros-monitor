@@ -1,5 +1,12 @@
 # Instalacja
 
-Uzupełnij **po** wdrożeniu konkretnego stosu technologicznego. Opisz wymagania systemu, instrukcję środowiska izolowanego, sposób użycia stabilnego wydania i sprawdzenie checksum.
-Przykłady mają używać przypiętej wersji, tagu lub SHA, nie przypadkowego HEAD.
-Zależności nie są instalowane automatycznie podczas walidacji szablonu.
+Python 3.11 lub nowszy, izolowane venv. W katalogu repozytorium:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-ros.txt
+python src/ros_monitor.py --backend mock graph
+```
+
+Tryb native wymaga aktywnego ROS 2 i interpretera zgodnego z jego ABI. Nie uruchamiaj go w nieautoryzowanej domenie DDS. Brak instalatora i wydania.

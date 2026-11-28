@@ -1,3 +1,3 @@
-# Aplikacja
+# ROS Monitor
 
-Oprogramowanie w fazie rozwoju.
+Narzędzie do diagnostyki systemów robotycznych ROS 2. Rozwijane oprogramowanie, bez wydania.

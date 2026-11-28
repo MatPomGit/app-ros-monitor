@@ -1,6 +1,3 @@
-# Interfejsy i eksport danych
+# Kontrakt CLI
 
-Zdefiniuj transport: lokalny plik, CLI, REST/WebSocket/LSL, Bluetooth/USB, UPM lub plugin; nie obiecuj wsparcia bez testów.
-Dla pomiarów ustal monotoniczny timestamp źródłowy i UTC wall-clock, jednostki, układ współrzędnych, status kalibracji, etykietę jakości, identyfikator sesji (pseudonim) i wersję kontraktu.
-Syntetyczny przykład `examples/event.synthetic.json` waliduje tylko format, nie działanie sprzętu.
-Nie zapisuj surowych danych osobowych w logach i nie kopiuj kart urządzeń z Research Autopilot.
+Komendy graph i health zwracają lokalny graf i liczniki; tf zwraca translation_m i quaternion_xyzw, read zwraca ograniczoną reprezentację pojedynczej wiadomości oraz flagę truncated. Wynik to JSON na stdout; błędy są zgłaszane na stderr z kodem 1, nieprawidłowe argumenty z kodem 2. To eksperymentalny interfejs, nie format archiwizacji pomiarowej. Schemat events.schema.json pozostaje dla przyszłego rejestratora. Brak gwarancji kompletności DDS oraz synchronizacji zegarów.

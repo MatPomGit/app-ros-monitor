@@ -1,22 +1,17 @@
-# Architektura aplikacji
+# Architektura ROS Monitor
 
-**Stan: SCAFFOLD / NOT_DEFINED.** Szablon nie zawiera gotowego produktu. Referencyjne CLI generuje dane syntetyczne i nie jest adapterem sprzętowym.
+Aplikacja lokalna dla operatora, inżyniera i badacza systemów robotycznych. Dostarcza diagnostykę odczytową na wspólnym API lib-ros. Nie zastępuje sterownika, DDS, RViz ani rosbag2.
 
-## Kontekst i cel
+```text
+CLI (GUI planowane)
+        |
+diagnostyka: graf, health, odczyt, TF2
+        |
+lib-ros RosClient
+        |
+mock w pamięci / natywny ROS 2
+```
 
-Po utworzeniu `app-*` opisz rzeczywistego użytkownika, najważniejszy przypadek użycia, ograniczenia systemu i odpowiedzialność repozytorium. Zapisz konkretne systemy zewnętrzne i interfejsy tylko po ich wdrożeniu lub jednoznacznie oznacz je jako planowane.
+Kod diagnostyki i CLI znajduje się w src/ros_monitor.py. Backend wybrany jawnie; domyślny mock nie otwiera kontekstu ROS. Natywny klient powstaje z allow_writes=False. Wyjście to JSON na stdout; brak trwałego zapisu i automatycznego eksportu. Wersjonowany kontrakt zdarzeń szablonu pozostaje zarezerwowany dla przyszłego rejestratora.
 
-## Kanoniczne granice
-
-- **Source of truth:** to repozytorium posiada kod aplikacji i publiczne kontrakty.
-- **Upstream:** zależności muszą mieć wersjonowane wydania, lockfile lub przypięty SHA/digest, w zakresie obsługiwanym przez dany ekosystem.
-- **Downstream:** `msc-*` i inne odbiorniki korzystają ze stabilnego wydania lub ustalonego SHA, a nie z kopii źródła.
-- **Moduły:** adaptery sprzętowe, UI/rendering, I/O i logika domenowa są rozdzielane, gdy powstają takie komponenty.
-- **Dane:** eksport jest wersjonowany przez [contracts/events.schema.json](contracts/events.schema.json), a faktyczne przepływy wymagają oceny prywatności.
-- **Odtwarzalność:** dokumentuj środowisko, konfigurację, jednostki, zależności oraz wynik rzeczywistych testów.
-
-## Dokumentacja powiązana
-
-Szczegółowe źródła prawdy: [komponenty](docs/architecture/components.md), [przepływy danych](docs/architecture/data-flow.md), [topologia](docs/architecture/deployment.md), [model zagrożeń](docs/security/threat-model.md) i [ADR](docs/adr/README.md). Właściciel kontraktu i decyzje nie powinny być powielane w wielu dokumentach.
-
-**Przy pierwszej implementacji:** zastąp stan `NOT_DEFINED` diagramem aktualnych granic (np. C4 Context/Container), opisz rzeczywiste komponenty i ich źródła, wskaż kontrakty i testy. Nie przedstawiaj planu jako działającego środowiska. Zmiany architektury i dokumentacji wprowadzaj w tym samym PR. Limity: [standard dokumentacji](docs/documentation.md).
+[Komponenty](docs/architecture/components.md) | [Przepływ danych](docs/architecture/data-flow.md) | [Model zagrożeń](docs/security/threat-model.md) | [Plan](docs/roadmap.md)

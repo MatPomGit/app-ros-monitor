@@ -23,3 +23,7 @@ Testy wykonuj w izolowanym środowisku, z minimalnymi uprawnieniami i bez ujawni
 ## Kontrola publicznej witryny
 
 CI buduje stronę statyczną bez publikacji: `python -m mkdocs build --strict` oraz `python scripts/validate_pages.py --site-dir site`. Sprawdza zgodność kodu z bieżącym SHA `pull_request.head.sha` (lub SHA zdarzenia push); poprawny test PR nie jest testem konfiguracji GitHub Pages ani zgodą na publikację.
+
+## Test aplikacji
+
+Po instalacji requirements-ros.txt uruchom `python -m unittest discover -s tests -p test_monitor.py -v` oraz `python src/ros_monitor.py --backend mock graph`. CI sprawdza commit z metadanych VCS. Natywne testy aplikacji i GUI pozostają NOT_RUN.
