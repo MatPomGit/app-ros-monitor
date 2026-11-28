@@ -41,3 +41,7 @@ Profile/TF2: test_profiles_tf.py sprawdza JSON, walidację, brak nadpisania, loo
 Kandydat: CI buduje wheel i instaluje go w środowisku testowym, uruchamia entrypointy poza katalogiem źródeł. Natywny job instaluje przypięty wheel lib-ros bez sieci w kontenerze Jazzy i wykonuje tests/native_monitor.py: graf, read, subskrypcja, TF2 i blokada publish. Wynik bieżącego SHA wymaga sprawdzenia w Actions.
 
 Odbiór poprzedniego kandydata: SHA 956867dab939be98ac66c7e53ac8a87dabfca28c, oba workflow PASS. Regresja zatrzymania sesji sprawdza kooperacyjne żądanie SIGINT, pojedynczą finalizację procesu i ochronę przed powtórnym sygnałem GUI. Bieżąca zmiana wymaga ponownego CI.
+
+## Walidacja symulacyjna
+
+Scenariusz simulation/monitor_lab.sdf: Gazebo Harmonic w trybie headless, napęd różnicowy, IMU, odometria i TF2. Job gazebo-e2e używa ROS 2 Jazzy, izolowanej sieci Docker bez routingu zewnętrznego, przypiętego wheel lib-ros, kierunku mostu GZ_TO_ROS. Test wymaga zmiennej MONITOR_ISOLATED_SIM, domeny 87, wykrycia topiców, co najmniej 30 callbacków przez 15 s, zmiennej odometrii, odczytu TF2, timeoutu po zatrzymaniu mostu, odzyskania odczytu po restarcie i poprawnego rosbag2/CSV. Zapisuje metryki RSS i CPU procesu testowego (nie GUI ani całego symulatora). Nie ma GPU, LiDAR ani kamery; dłuższe testy i pomiary wydajności pozostają do wykonania. Wynik: NOT_RUN do czasu CI. Referencje: https://gazebosim.org/docs/harmonic/ros_installation/ oraz https://gazebosim.org/docs/harmonic/migrating_gazebo_classic_ros2_packages/.

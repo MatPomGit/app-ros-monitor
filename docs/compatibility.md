@@ -9,6 +9,7 @@ Dowód historyczny aplikacji 0.2.0-rc.1: SHA `956867dab939be98ac66c7e53ac8a87dab
 | ROS 2 Jazzy, syntetyczny rosbag2 | [CI](https://github.com/MatPomGit/app-ros-monitor/actions/runs/46157414747/job/141017031242) | PASS |
 | ROS 2 Jazzy, lib-ros discovery/read/subscription/TF2/write guard | ten sam job natywny | PASS |
 | Fizyczny robot, natywne GUI, Windows, inne dystrybucje ROS 2 | brak | NOT_RUN |
+| Gazebo Harmonic + ROS 2 Jazzy, headless | gazebo-e2e | NOT_RUN |
 | ROS 1 | poza zakresem | UNSUPPORTED |
 
 Wyniki odnoszą się do wskazanych SHA. Bieżące poprawki wymagają ponownego CI. Brak gwarancji kompletności DDS, czasu rzeczywistego i wydajności sprzętowej.

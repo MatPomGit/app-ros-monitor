@@ -80,3 +80,31 @@ jobs:
           docker pull "$base"
           printf 'FROM %s\nRUN apt-get update && apt-get install -y --no-install-recommends ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-default-plugins ros-jazzy-tf2-ros-py python3-pip && rm -rf /var/lib/apt/lists/*\n' "$base" | docker build -t monitor-ros2-ci -
           docker run --rm --network none -v "$PWD:/workspace:ro" -v /tmp/lib-ros-wheel:/wheels:ro -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST monitor-ros2-ci bash -c 'source /opt/ros/jazzy/setup.bash && python3 -m pip install --no-index --no-deps --target /tmp/monitor-lib /wheels/lib_ros-*.whl && export PYTHONPATH=/tmp/monitor-lib:$PYTHONPATH && python3 /workspace/tests/native_sessions.py && python3 /workspace/tests/native_monitor.py'
+  gazebo-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Gazebo Harmonic isolated end-to-end simulation
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python -m pip wheel --no-deps -r requirements-ros.txt -w /tmp/gazebo-wheels
+          base='ros@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6'
+          docker pull "$base"
+          printf 'FROM %s\nRUN apt-get update && apt-get install -y --no-install-recommends ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-default-plugins ros-jazzy-tf2-ros-py python3-pip && rm -rf /var/lib/apt/lists/*\n' "$base" | docker build -t monitor-gazebo-ci -
+          network="monitor-sim-${GITHUB_RUN_ID}"
+          docker network create --internal "$network"
+          trap 'docker network rm "$network"' EXIT
+          docker run --rm --network "$network" --cap-drop ALL --security-opt no-new-privileges \
+            -v "$PWD:/workspace:ro" -v /tmp/gazebo-wheels:/wheels:ro \
+            -e MONITOR_ISOLATED_SIM=1 -e ROS_DOMAIN_ID=87 -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
+            -e GZ_PARTITION=monitor_ci monitor-gazebo-ci bash -c 'source /opt/ros/jazzy/setup.bash && python3 -m pip install --no-index --no-deps --target /tmp/monitor-lib /wheels/lib_ros-*.whl && export PYTHONPATH=/tmp/monitor-lib:$PYTHONPATH && dpkg-query -W "ros-jazzy-gz*" "ros-jazzy-ros-gz*" && timeout 150 python3 /workspace/tests/gazebo_e2e.py'

@@ -11,10 +11,11 @@ device_validation_status: not_applicable
 pages_status: not_configured
 release_status: not_released
 source_version: 0.2.0-rc.1
-next_action: verify_candidate_ci_independent_review_and_owner_release_decision
+next_action: verify_gazebo_e2e_and_extend_stability_benchmark
 blockers:
   - exact_sha_tests_pending
-  - new_revision_native_regression_pending
+  - gazebo_e2e_pending
+  - extended_stability_and_benchmark_pending
   - independent_review_pending
   - lib_ros_license_undecided
   - dependency_and_privacy_audit_pending
