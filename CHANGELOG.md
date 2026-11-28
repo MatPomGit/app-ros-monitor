@@ -1,5 +1,7 @@
 # Historia zmian
 
+- 2026-11-28: graficzny ROS 2 Explorer, podgląd subskrypcji, testy offscreen i naprawa niezależnych fixture szablonu.
+
 - 2026-11-28: rdzeń diagnostyczny, CLI i integracja lib-ros 0.2.0 przypięta do SHA; bez wydania.
 
 ## [Unreleased]

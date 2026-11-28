@@ -1,0 +1,2 @@
+# Desktop GUI; Qt Widgets only, no Qt Addons required.
+PySide6-Essentials==6.8.3

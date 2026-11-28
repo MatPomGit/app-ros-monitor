@@ -2,7 +2,7 @@
 
 | Etap | Zakres | Kryterium odbioru |
 | --- | --- | --- |
-| 0.1.0 | CLI, następnie PySide6: graf ROS, inspektor topiców, stan połączenia, TF2 | Mock i natywny syntetyczny Jazzy, testy instalacji i GUI; bez komend wykonawczych |
+| 0.1.0 | CLI i PySide6: graf ROS 2, inspektor topiców, stan połączenia; TF2 w CLI | Mock i natywny syntetyczny Jazzy, testy instalacji i GUI; bez komend wykonawczych |
 | 0.2.0 | Live Plotter (PyQtGraph), rejestracja rosbag2, eksport CSV/JSON, pomiar częstotliwości | Ograniczony bufor, jawny wybór topiców, kontrola zapisu, odtwarzalna sesja |
 | 1.0.0 | Replay offline, profile robotów, widok TF2, opcjonalny Parquet | Testy integracyjne, audyt zależności, prywatności i licencji, zgoda na wydanie |
 

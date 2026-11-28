@@ -1,3 +1,5 @@
 # Model zagrożeń
 
 Ocena wstępna, bez audytu runtime. Dane ROS mogą zawierać informacje wrażliwe lub nadmiernie duże komunikaty. CLI ogranicza długość prezentowanej reprezentacji, nie gwarantuje limitu zasobów DDS. Nie zapisuje danych i nie wysyła komend; tryb native wymaga zaufanej domeny ROS i autoryzacji operatora. Brak własnego uwierzytelniania; SROS2 i segmentacja sieci należą do środowiska. Zależność lib-ros przypięta do SHA, licencje i audyt supply chain pozostają otwarte. CI wyłącznie na danych syntetycznych. Przed rejestracją wymagana ocena retencji i dostępu.
+
+GUI nie interpretuje komunikatów jako HTML, używa QPlainTextEdit i nie utrwala historii. Qt Widgets dodaje zależność do audytu; testy offscreen nie dowodzą izolacji natywnej domeny ROS 2.

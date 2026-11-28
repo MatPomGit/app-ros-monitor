@@ -13,7 +13,8 @@
   ],
   "runtime": "Python >=3.11; ROS 2 Jazzy (native target)",
   "interface_types": [
-    "cli"
+    "cli",
+    "gui"
   ],
   "source_paths": [
     "src"
@@ -26,7 +27,8 @@
   "repository_url": "https://github.com/MatPomGit/app-ros-monitor",
   "documentation_url": "https://github.com/MatPomGit/app-ros-monitor#readme",
   "dependency_lockfiles": [
-    "requirements-ros.txt"
+    "requirements-ros.txt",
+    "requirements-gui.txt"
   ],
   "consumers": [],
   "related_msc_repositories": []

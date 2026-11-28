@@ -26,4 +26,6 @@ CI buduje stronę statyczną bez publikacji: `python -m mkdocs build --strict` o
 
 ## Test aplikacji
 
-Po instalacji requirements-ros.txt uruchom `python -m unittest discover -s tests -p test_monitor.py -v` oraz `python src/ros_monitor.py --backend mock graph`. CI sprawdza commit z metadanych VCS. Natywne testy aplikacji i GUI pozostają NOT_RUN.
+Po instalacji requirements-ros.txt uruchom `python -m unittest discover -s tests -p test_monitor.py -v` oraz `python src/ros_monitor.py --backend mock graph`. CI sprawdza commit z metadanych VCS. Natywne testy aplikacji pozostają NOT_RUN.
+
+GUI: po instalacji requirements-gui.txt uruchom `QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests/gui -v`. Test obejmuje połączenie mock, subskrypcję, podgląd i rozłączenie. Nie jest to dowód pracy z rzeczywistym DDS ani test manualny GUI.
