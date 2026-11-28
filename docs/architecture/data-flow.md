@@ -1,17 +1,11 @@
-# Przepływy i granice danych
+# Przepływ danych
 
-**Status: NOT_ASSESSED.** Wzorzec zawiera jedynie schemat syntetycznego zdarzenia; nie przetwarza danych uczestników.
+Użytkownik wybiera backend i komendę. RosClient zwraca graf, diagnostykę, transformację lub wiadomość. CLI formatuje wynik jako JSON na stdout. Natywny ROS używa domeny DDS i może ujawniać obecność węzła. Uruchomienie wymaga autoryzowanego środowiska; mock używa danych syntetycznych.
 
-## Opis wymagany dla aplikacji
+GUI pokazuje graf i ostatnią wiadomość (do 2000 znaków repr), a wybrane pole liczbowe przechowuje w buforze do 2000 próbek. QTimer co 100 ms wykonuje maksymalnie 16 wywołań spin_once(0), odświeża wykres i estymator callbacków. Nie gwarantuje kompletności DDS ani przepustowości; czas callbacku nie jest czasem źródłowym sensora. CSV to jawny lokalny eksport aktualnego bufora, bez nadpisywania pliku. Rozłączenie usuwa dane z pamięci i zamyka klienta. Brak automatycznej rejestracji i zewnętrznego uploadu. Natywna rejestracja syntetyczna: historyczny PASS; bieżący kandydat wymaga CI.
 
-Po dodaniu pierwszej ścieżki I/O udokumentuj:
+CLI sesji uruchamia rosbag2 tylko dla podanych topiców i zapisuje lokalnie w nowym katalogu. Zatrzymanie po limicie czasu, miękkim limicie rozmiaru lub Ctrl+C wysyła SIGINT do własnej grupy procesu; wymuszone zakończenie oznacza niekompletną sesję. Odczyt offline nie publikuje komunikatów.
 
-1. Źródło danych, podstawę pozyskania, identyfikator urządzenia lub sesji i format wejściowy.
-2. Granicę zaufania pomiędzy użytkownikiem, procesem aplikacji, lokalnym dyskiem, siecią, serwerem i usługą zewnętrzną, o ile występują.
-3. Kolejne przekształcenia, walidację, jednostki, znaczniki czasu, retencję i odbiorców.
-4. Transport, szyfrowanie, autoryzację, zakres zgód i proces usuwania danych.
-5. Kontrakt eksportu wraz z wersją oraz dowodem testu bez danych rzeczywistych.
+Session Manager używa osobnego procesu CLI dla rosbag2. Podgląd z bag korzysta z lokalnego tymczasowego CSV usuwanego po wczytaniu. W pamięci pozostają najwyżej dwie serie po 10 000 próbek; brak wysyłania do DDS podczas odtwarzania.
 
-Nie przypisuj gotowości istniejącym jedynie w projekcie przepływom. Jeżeli funkcja jest offline, potwierdź brak ruchu sieciowego w rzeczywistym teście, zamiast zakładać go na podstawie konfiguracji. Dane i metadane uczestników przechowuj poza publicznym repozytorium.
-
-Spójne źródła: [Kontrakty](../contracts.md), [Prywatność](../privacy.md), [Model zagrożeń](../security/threat-model.md).
+Profile są lokalnymi plikami konfiguracyjnymi; wczytanie nie uruchamia komunikacji. TF2 worker odczytuje parę ramek przez lib-ros, wysyła lokalny JSON do GUI; pamięć ograniczona do 2000 punktów. Nie zapisuje śladu automatycznie.

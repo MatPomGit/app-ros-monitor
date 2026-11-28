@@ -1,18 +1,22 @@
 schema_version: 1
 template_version: "1.0.0"
 repository_type: app
-component_id: REPLACE_COMPONENT_ID
+component_id: app-ros-monitor
 programme: null
-owner: REPLACE_OWNER
-updated: null
-lifecycle: scaffold
+owner: MatPomGit
+updated: 2026-11-28
+lifecycle: development
 evidence_status: not_run
 device_validation_status: not_applicable
 pages_status: not_configured
 release_status: not_released
-source_version: 0.1.0
-next_action: configure_component_and_run_scaffold_validator
+source_version: 0.2.0-rc.1
+next_action: verify_candidate_ci_independent_review_and_owner_release_decision
 blockers:
-  - replace_template_metadata
-  - run_local_tests
+  - exact_sha_tests_pending
+  - native_candidate_validation_pending
+  - independent_review_pending
+  - lib_ros_candidate_unmerged_and_unlicensed
+  - dependency_and_privacy_audit_pending
+  - publisher_approval_pending
   - confirm_license_and_publication_rights

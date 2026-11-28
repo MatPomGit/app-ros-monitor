@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "app-ros-monitor"
+version = "0.2.0-rc.1"
+description = "Read-only ROS 2 diagnostics and offline recording analysis"
+requires-python = ">=3.11"
+authors = [{name = "Mateusz Pomianek"}]
+dependencies = ["lib-ros>=0.2.0,<0.3.0"]
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials==6.8.3", "numpy==1.26.4", "pyqtgraph==0.13.7"]
+
+[project.scripts]
+ros-monitor = "ros_monitor:main"
+ros-monitor-gui = "ros_monitor_gui:main"
+ros-monitor-sessions = "ros_sessions:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["ros_monitor", "ros_monitor_gui", "telemetry", "ros_sessions", "session_analysis", "session_gui", "device_profiles", "tf_track", "tf_gui"]

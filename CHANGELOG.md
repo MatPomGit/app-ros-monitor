@@ -1,5 +1,21 @@
 # Historia zmian
 
+## [0.2.0-rc.1] - 2026-11-28 (kandydat, bez publikacji)
+
+- Instalowalny pakiet Python, entrypointy, natywna walidacja klienta ROS 2 Jazzy i konsolidacja dokumentacji. Wydanie zablokowane do spełnienia bramek.
+
+- 2026-11-28: profile urządzeń JSON i odczytowa wizualizacja TF2 z trajektorią XY.
+
+- 2026-11-28: graficzny Session Manager, kontrola sesji w QProcess, porównanie dwóch sygnałów, statystyki i odtwarzanie kursora offline.
+
+- 2026-11-28: CLI sesji ROS 2 rosbag2, limity, manifest, odczyt offline i eksport CSV, test syntetyczny Jazzy.
+
+- 2026-11-28: wykres liczbowy ROS 2, ograniczony bufor, estymacja częstotliwości callbacków, jawny eksport CSV oraz korekta bibliotek Qt w CI.
+
+- 2026-11-28: graficzny ROS 2 Explorer, podgląd subskrypcji, testy offscreen i naprawa niezależnych fixture szablonu.
+
+- 2026-11-28: rdzeń diagnostyczny, CLI i integracja lib-ros 0.2.0 przypięta do SHA; bez wydania.
+
 ## [Unreleased]
 
 - 2026-11-20: wydzielono źródła GitHub Pages w `pages/` zamiast `docs/`, wprowadzono allowlistę i wykrywanie instrukcji agentowych oraz notatek redakcyjnych. Usunięto `CONTRIBUTING.md` i powiązane odsyłacze.

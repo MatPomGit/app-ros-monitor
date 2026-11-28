@@ -1,5 +1,5 @@
 # GitHub Pages: only explicitly curated public content, never docs/.
-site_name: "Aplikacja"
+site_name: "ROS Monitor"
 docs_dir: pages
 theme:
   name: mkdocs

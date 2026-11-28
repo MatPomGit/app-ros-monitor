@@ -1,17 +1,5 @@
-# Komponenty i interfejsy
+# Komponenty
 
-**Status: NOT_DEFINED.** Szablon nie deklaruje produkcyjnej architektury aplikacji. Referencyjne `src/example_cli.py` jest przykładem syntetycznym.
+`src/ros_monitor.py`: funkcje graph, health, transform i CLI; korzystają wyłącznie z publicznych metod RosClient. Mock zawiera przykładowy graf i transformację. `tests/test_monitor.py`: integracyjne testy syntetyczne. src/ros_monitor_gui.py: Explorer Qt Widgets, graf, health i podgląd subskrypcji. tests/gui/test_explorer.py: testy offscreen z rzeczywistym MockBackend. src/telemetry.py: ograniczony bufor liczbowy, estymator częstotliwości callbacków i eksport CSV. PyQtGraph wizualizuje próbki. src/ros_sessions.py: jawna rejestracja sesji rosbag2 SQLite3 i strumieniowy odczyt offline. tests/native_sessions.py: syntetyczny test natywny. src/session_gui.py: QProcess, kontrola sesji i wizualizacja offline. src/session_analysis.py: walidacja CSV, statystyki i względna oś czasu.
 
-## Gdy pojawi się pierwszy moduł
-
-Dla każdego **istniejącego** modułu zapisz nazwę i ścieżkę źródeł, odpowiedzialność, publiczne API/CLI/zdarzenia, zależności oraz wywołujące go komponenty. Nie wpisuj hipotetycznych modułów jako zaimplementowanych.
-
-| Moduł | Źródło | Odpowiedzialność | Publiczny kontrakt | Test |
-| --- | --- | --- | --- | --- |
-| Brak modułów produkcyjnych | NOT_APPLICABLE | Scaffold | [Kontrakty](../contracts.md) | NOT_RUN |
-
-## Zasady granic
-
-Oddziel logikę aplikacji od transportu, zapisu, interfejsu i adapterów urządzeń, **jeżeli te części istnieją**. Dla współdzielonej logiki używaj wersjonowanej biblioteki zamiast kopiowania implementacji. Wszelkie zmiany API odnotuj w [kompatybilności](../compatibility.md) i, gdy są decyzją architektoniczną, w [ADR](../adr/README.md).
-
-Przy rozwoju projektu aktualizuj tabelę po włączeniu lub usunięciu modułu. Link do kodu i rzeczywisty test są bardziej użyteczne niż schemat przyszłych klas.
+`src/device_profiles.py`: walidacja i lokalny JSON. `src/tf_track.py`: odczyt transformacji i model śladu. `src/tf_gui.py`: QProcess, wykres XY i orientacja yaw.
