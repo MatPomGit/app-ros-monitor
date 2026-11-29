@@ -86,3 +86,5 @@ Python: `python run.py` tworzy lokalne `.venv`, instaluje przypięte zależnośc
 
 ## Aparatura (Devices)
 Jeśli aplikacja korzysta z rzeczywistych urządzeń, źródłem kontraktów, kalibracji i diagnostyki jest `MatPomGit/devices`. Używaj ID urządzenia i przypiętego SHA; nie kopiuj prywatnego inwentarza. Dostęp wyłącznie na uprawnionym stanowisku; tryb offline, mock i CI nie wymagają prywatnego repo. Brak sprzętu oznacza NOT_RUN.
+
+Dostarcz wykonywalny `run.sh` do dwukliku; deleguje do launchera `.venv` i domyślnie otwiera GUI.

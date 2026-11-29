@@ -11,3 +11,6 @@ Przed każdą operacją modyfikującą środowisko sprawdź uprawnienia, właśc
 Zobacz [instalację](../installation.md), [wdrożenie](../architecture/deployment.md), [wydania](../releases.md) i [obsługę incydentów](../security/incident-response.md).
 
 Start: `python run.py` (GUI), `python run.py --cli graph` (mock). Launcher sam tworzy `.venv` i instaluje manifesty runtime. Przy awarii sprawdź Python/Git/sieć i zgodność platformy z Qt. ROS 2 jest osobnym wymaganiem systemowym.
+
+
+Linux: uruchom `run.sh` dwuklikiem (jeśli menedżer plików wykonuje skrypty) albo `./run.sh` w terminalu. Skrypt jest wykonywalny i domyślnie otwiera GUI; argumenty CLI są przekazywane do `run.py`. Jeśli menedżer otwiera tekst, wybierz Uruchom lub uruchom w terminalu.

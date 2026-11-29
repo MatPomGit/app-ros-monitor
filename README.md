@@ -59,3 +59,6 @@ Domyślnie działa mock. Aplikacja nie wysyła komend do robota, nie zapisuje te
 [Plan](docs/roadmap.md) | [Instalacja](docs/installation.md) | [Architektura](ARCHITECTURE.md) | [Testy](docs/testing.md)
 
 Launcher automatycznie tworzy `.venv`, instaluje przypięte zależności GUI i lib-ros. Tryb native nadal wymaga aktywowanego systemowego ROS 2 Jazzy i zgodnego Pythona; nie instaluje ROS na hoście.
+
+
+Linux: uruchom `run.sh` dwuklikiem (jeśli menedżer plików wykonuje skrypty) albo `./run.sh` w terminalu. Skrypt jest wykonywalny i domyślnie otwiera GUI; argumenty CLI są przekazywane do `run.py`. Jeśli menedżer otwiera tekst, wybierz Uruchom lub uruchom w terminalu.
