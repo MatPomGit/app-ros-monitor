@@ -46,13 +46,24 @@ class ContractTests(unittest.TestCase):
         p.write_text(yaml.safe_dump(value, sort_keys=False), encoding="utf-8")
         return root
 
+    def test_package_metadata_consistent(self):
+        import tomllib
+        package = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+        component = json.loads((ROOT / "config/component.json").read_text())
+        self.assertEqual(package["version"], component["version"])
+        self.assertEqual(package["license"]["text"], component["license_spdx"])
+
     def test_scaffold_passes(self):
         self.assertEqual([], check(ROOT, "scaffold"))
 
     def test_release_remains_blocked_by_default(self):
         errors = check(ROOT, "release")
         self.assertIn("GATE BLOCKED: tests_executed", errors)
-        self.assertIn("LICENSE: placeholder or missing license text", errors)
+        self.assertNotIn("LICENSE: placeholder or missing license text", errors)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.fixture(Path(tmp))
+            (root / "LICENSE").write_text("LICENSE UNDECIDED")
+            self.assertIn("LICENSE: placeholder or missing license text", check(root, "release"))
 
     def test_missing_required_file_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
