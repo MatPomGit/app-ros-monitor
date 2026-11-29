@@ -8,7 +8,7 @@ Podaj zweryfikowane polecenia instalacji, uruchomienia i zatrzymania **jedynie n
 
 Przed każdą operacją modyfikującą środowisko sprawdź uprawnienia, właściwy SHA, izolację, możliwe działania uboczne i dostępność zasobów. Nie przerywaj obliczeń innych osób i nie udostępniaj prywatnych logów. Brak środowiska oznacza `NOT_RUN`.
 
-Zobacz [instalację](../installation.md), [wdrożenie](../architecture/deployment.md), [wydania](../releases.md) i [obsługę incydentów](../security/incident-response.md).
+Zobacz [instalację](installation.md), [wdrożenie](architecture/deployment.md), [wydania](releases.md) i [obsługę incydentów](security/incident-response.md).
 
 Start: `python run.py` (GUI), `python run.py --cli graph` (mock). Launcher sam tworzy `.venv` i instaluje manifesty runtime. Przy awarii sprawdź Python/Git/sieć i zgodność platformy z Qt. ROS 2 jest osobnym wymaganiem systemowym.
 
