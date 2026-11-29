@@ -8,6 +8,7 @@ version = "0.2.0-rc.1"
 description = "Read-only ROS 2 diagnostics and offline recording analysis"
 requires-python = ">=3.11"
 authors = [{name = "Mateusz Pomianek"}]
+license = {text = "Apache-2.0"}
 dependencies = ["lib-ros>=0.2.0,<0.3.0"]
 
 [project.optional-dependencies]

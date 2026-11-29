@@ -17,7 +17,7 @@ blockers:
   - external_ros_sim_ci_pending
   - extended_stability_and_benchmark_pending
   - independent_review_pending
-  - lib_ros_license_undecided
+  - verify_licensed_lib_ros_dependency_revision
   - dependency_and_privacy_audit_pending
   - publisher_approval_pending
-  - confirm_license_and_publication_rights
+  - verify_third_party_rights_and_release_approval

@@ -58,6 +58,6 @@ python src/ros_monitor.py --backend native graph
 python src/ros_monitor.py --backend native read /scan --type sensor_msgs/msg/LaserScan --qos sensor_data
 ```
 
-Domyślnie działa mock. Aplikacja nie wysyła komend do robota, nie zapisuje telemetrii automatycznie i nie korzysta z zewnętrznych usług. Dane terminala mogą być wrażliwe. Walidacja sprzętowa, licencja i wydanie pozostają otwarte.
+Domyślnie działa mock. Aplikacja nie wysyła komend do robota, nie zapisuje telemetrii automatycznie i nie korzysta z zewnętrznych usług. Dane terminala mogą być wrażliwe. Walidacja sprzętowa i wydanie pozostają otwarte. Kod własny: [Apache-2.0](LICENSE). Zewnętrzne zależności, w tym Qt/PySide, zachowują własne warunki.
 
 [Plan](docs/roadmap.md) | [Instalacja](docs/installation.md) | [Architektura](ARCHITECTURE.md) | [Testy](docs/testing.md)
