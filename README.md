@@ -9,10 +9,8 @@ Kandydat 0.2.0-rc.1 (bez wydania): odczyt grafu, diagnostyka lokalna, inspekcja 
 W izolowanym środowisku Python 3.11+ (natywny Jazzy: systemowy Python 3.12 na Ubuntu 24.04):
 
 ```bash
-python -m pip install -r requirements-ros.txt -r requirements-gui.txt
-python -m pip install --no-deps .
-ros-monitor graph
-ros-monitor-gui
+python run.py --cli graph
+python run.py
 ```
 
 Pakiet korzysta z przypiętego kandydata lib-ros. Nie jest publicznie wydanym pakietem. Tryb native wymaga wcześniej aktywowanego ROS 2.
@@ -20,8 +18,7 @@ Pakiet korzysta z przypiętego kandydata lib-ros. Nie jest publicznie wydanym pa
 ## Interfejs graficzny
 
 ```bash
-python -m pip install -r requirements-ros.txt -r requirements-gui.txt
-python src/ros_monitor_gui.py
+python run.py
 ```
 
 Wybierz mock lub native, domenę ROS i Connect. Wybierz topic oraz QoS, następnie Subscribe. Do wykresu wpisz ścieżkę pola, np. data lub linear_acceleration.x. W mock wybierz /demo/value. Eksport CSV zapisuje wyłącznie bieżący bufor do nowego pliku. Tryb native nie łączy się automatycznie po uruchomieniu.
@@ -45,10 +42,9 @@ Katalog nadrzędny musi istnieć. Ctrl+C kończy sesję; pliki nie są nadpisywa
 ## Szybki start
 
 ```bash
-python -m pip install -r requirements-ros.txt
-python src/ros_monitor.py --backend mock graph
-python src/ros_monitor.py --backend mock health
-python src/ros_monitor.py --backend mock tf map base_link
+python run.py --cli --backend mock graph
+python run.py --cli --backend mock health
+python run.py --cli --backend mock tf map base_link
 ```
 
 W autoryzowanym środowisku ROS 2, po aktywacji zgodnego runtime:
@@ -61,3 +57,5 @@ python src/ros_monitor.py --backend native read /scan --type sensor_msgs/msg/Las
 Domyślnie działa mock. Aplikacja nie wysyła komend do robota, nie zapisuje telemetrii automatycznie i nie korzysta z zewnętrznych usług. Dane terminala mogą być wrażliwe. Walidacja sprzętowa i wydanie pozostają otwarte. Kod własny: [Apache-2.0](LICENSE). Zewnętrzne zależności, w tym Qt/PySide, zachowują własne warunki.
 
 [Plan](docs/roadmap.md) | [Instalacja](docs/installation.md) | [Architektura](ARCHITECTURE.md) | [Testy](docs/testing.md)
+
+Launcher automatycznie tworzy `.venv`, instaluje przypięte zależności GUI i lib-ros. Tryb native nadal wymaga aktywowanego systemowego ROS 2 Jazzy i zgodnego Pythona; nie instaluje ROS na hoście.
